@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Trinque</title>
+<meta name="claude:search" content="Trinque est un jeu à boire gratuit pour soirées entre amis : on entre les prénoms des joueurs, on choisit des modes (Apéro, Soirée, Chaos, Confessions, Hot, Hard) et on tire des cartes de défis, votes, je n'ai jamais, vérités et règles qui durent plusieurs tours. Grandes cartes colorées sur fond rouge tomate, façon affiche de bar. Genre party game, action ou vérité.">
+<meta name="theme-color" content="#ff4430">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Trinque">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--red:#ff4430;--deep:#c8241a;--ink:#1d1010;--paper:#fff8ef;--sun:#ffd23f;--mute:#7a5a55}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:var(--red);color:var(--ink);font:16px/1.5 Rubik,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.logo{font-family:"Lilita One",Impact,sans-serif;font-weight:400;line-height:1.05;margin:0}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+button:focus-visible,input:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.scr{display:none;min-height:100%;padding:max(20px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(20px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));flex-direction:column;max-width:560px;margin:0 auto}
+.scr.on{display:flex}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:56px;padding:0 24px;border-radius:18px;background:var(--ink);color:var(--paper);font-weight:700;font-size:18px;box-shadow:0 5px 0 rgba(0,0,0,.28);transition:transform .08s}
+.btn:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(0,0,0,.28)}
+.btn.lite{background:var(--paper);color:var(--ink)}
+.btn.sun{background:var(--sun);color:var(--ink)}
+.btn[disabled]{opacity:.45;pointer-events:none}
+.top{display:flex;align-items:center;gap:12px;margin-bottom:18px;color:var(--paper)}
+.top h2{font-size:34px;flex:1}
+.ic{width:44px;height:44px;border-radius:14px;background:rgba(0,0,0,.18);color:var(--paper);display:grid;place-items:center;font-size:22px;font-weight:700}
+.ic svg{width:22px;height:22px}
+.foot{margin-top:auto;padding-top:18px;display:grid;gap:10px}
+.small{font-size:13px;color:rgba(255,248,239,.85);text-align:center;margin:0}
+
+/* accueil */
+#home{justify-content:center;text-align:center;color:var(--paper)}
+#home .logo{font-size:clamp(64px,19vw,104px);letter-spacing:.5px;text-shadow:0 6px 0 var(--deep)}
+#home .tag{font-size:18px;margin:6px 0 0;opacity:.95}
+#art{width:min(100%,380px);margin:8px auto 10px;display:block}
+#home .foot{max-width:380px;width:100%;margin:22px auto 0}
+
+/* joueurs */
+.add{display:flex;gap:8px}
+.add input{flex:1;min-height:56px;border:0;border-radius:18px;padding:0 18px;font:inherit;font-size:18px;background:var(--paper);color:var(--ink)}
+.add .btn{padding:0 20px}
+#plist{list-style:none;padding:0;margin:16px 0 0;display:flex;flex-wrap:wrap;gap:8px}
+#plist li{display:flex;align-items:center;gap:4px;background:var(--paper);border-radius:999px;padding:4px 4px 4px 16px;font-weight:700;font-size:17px;box-shadow:0 3px 0 rgba(0,0,0,.2)}
+#plist li button{width:36px;height:36px;border-radius:50%;color:var(--mute);font-size:20px}
+.empty{color:var(--paper);opacity:.9;margin-top:18px}
+
+/* modes */
+#mlist{display:grid;gap:10px}
+.mode{display:flex;align-items:center;gap:14px;text-align:left;background:var(--paper);border-radius:20px;padding:14px 16px;box-shadow:0 4px 0 rgba(0,0,0,.2);border:3px solid transparent}
+.mode .sw{width:46px;height:46px;border-radius:14px;flex:none;display:grid;place-items:center;font-family:"Lilita One";font-size:22px;color:#fff}
+.mode b{display:block;font-size:19px}
+.mode span{font-size:14px;color:var(--mute);line-height:1.35;display:block}
+.mode .ck{margin-left:auto;width:28px;height:28px;border-radius:50%;border:3px solid #d8c8c0;flex:none}
+.mode[aria-pressed=true]{border-color:var(--ink)}
+.mode[aria-pressed=true] .ck{background:var(--ink);border-color:var(--ink);box-shadow:inset 0 0 0 4px var(--paper)}
+.lbl{color:var(--paper);font-weight:700;margin:18px 0 8px}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;background:rgba(0,0,0,.18);padding:5px;border-radius:18px}
+.seg.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+.seg button{min-height:46px;border-radius:14px;color:var(--paper);font-weight:700;font-size:15px}
+.seg button[aria-pressed=true]{background:var(--paper);color:var(--ink)}
+
+/* partie */
+#game{padding-bottom:max(16px,env(safe-area-inset-bottom))}
+#game .top{margin-bottom:12px}
+#count{flex:1;text-align:center;font-weight:700;font-size:15px}
+#rules{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;min-height:0}
+#rules span{background:rgba(0,0,0,.2);color:var(--paper);font-size:13px;border-radius:10px;padding:5px 10px;line-height:1.3}
+#stage{flex:1;display:flex;align-items:center;justify-content:center;padding:6px 0 14px}
+#card{width:100%;min-height:min(62vh,520px);background:var(--paper);border-radius:30px;padding:26px 24px 22px;display:flex;flex-direction:column;box-shadow:0 10px 0 rgba(0,0,0,.22);text-align:left;position:relative;overflow:hidden}
+#card .kind{align-self:flex-start;color:#fff;font-family:"Lilita One";font-size:20px;padding:6px 14px;border-radius:12px}
+#card .txt{font-size:clamp(23px,6.4vw,31px);line-height:1.25;font-weight:500;margin:auto 0;padding:22px 0}
+#card .txt b{font-weight:700;background:var(--sun);padding:0 6px;border-radius:6px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+#card .hint{font-size:14px;color:var(--mute);display:flex;justify-content:space-between;gap:10px}
+#card .blob{position:absolute;right:-60px;bottom:-60px;width:200px;height:200px;border-radius:50%;opacity:.12}
+#card.pop{animation:pop .28s cubic-bezier(.2,1.4,.4,1)}
+@keyframes pop{from{transform:scale(.92) rotate(-1.5deg);opacity:.4}to{transform:none;opacity:1}}
+@media(prefers-reduced-motion:reduce){#card.pop{animation:none}.btn{transition:none}}
+.ctr{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px}
+.ctr .btn.lite{width:64px;padding:0}
+
+/* fin */
+#end{justify-content:center;text-align:center;color:var(--paper)}
+#end h2{font-size:52px}
+#stats{display:grid;gap:8px;margin:22px 0;text-align:left}
+#stats div{display:flex;align-items:center;gap:10px;background:var(--paper);color:var(--ink);border-radius:16px;padding:10px 14px;font-weight:700}
+#stats i{font-style:normal;flex:1}
+#stats em{font-style:normal;background:var(--sun);border-radius:10px;padding:2px 10px}
+
+/* installation */
+#install{color:var(--paper)}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:rgba(0,0,0,.18);padding:5px;border-radius:18px;margin-bottom:16px}
+.tabs button{min-height:46px;border-radius:14px;color:var(--paper);font-weight:700}
+.tabs button[aria-pressed=true]{background:var(--paper);color:var(--ink)}
+.steps{list-style:none;padding:0;margin:0;display:grid;gap:10px;counter-reset:s}
+.steps li{background:var(--paper);color:var(--ink);border-radius:18px;padding:14px 16px 14px 62px;position:relative;box-shadow:0 4px 0 rgba(0,0,0,.2);counter-increment:s}
+.steps li::before{content:counter(s);position:absolute;left:14px;top:12px;width:34px;height:34px;border-radius:50%;background:var(--sun);font-family:"Lilita One";font-size:20px;display:grid;place-items:center}
+.steps b{display:block;font-size:17px}
+.steps span{font-size:15px;color:var(--mute)}
+.key{display:inline-flex;align-items:center;gap:4px;background:#efe4da;border-radius:8px;padding:1px 8px;font-weight:700;color:var(--ink)}
+.key svg{width:16px;height:16px}
+.note{background:rgba(0,0,0,.18);border-radius:16px;padding:12px 14px;font-size:15px;margin-top:14px}
+
+/* pause pub */
+#adbox{position:fixed;inset:0;background:var(--ink);color:var(--paper);display:none;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px;z-index:8;text-align:center}
+#adbox.on{display:flex}
+#adbox .lab{font-size:13px;opacity:.7}
+#adslot{width:min(100%,340px);min-height:280px;background:#2b1b1b;border-radius:18px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.house{padding:22px;display:grid;gap:12px}
+.house h2{font-size:34px;color:var(--sun)}
+#adbox .btn{width:min(100%,340px)}
+
+/* porte 18+ */
+#gate{position:fixed;inset:0;background:rgba(29,16,16,.7);display:none;align-items:center;justify-content:center;padding:20px;z-index:9}
+#gate.on{display:flex}
+#gate .box{background:var(--paper);border-radius:26px;padding:26px 22px;max-width:400px;text-align:center}
+#gate h2{font-size:40px;color:var(--red)}
+#gate p{margin:10px 0 18px}
+#gate .btn{width:100%;margin-top:8px}
+</style>
+</head>
+<body>
+
+<section id="home" class="scr on">
+  <svg id="art" viewBox="0 0 380 250" role="img" aria-label="Deux verres qui trinquent">
+    <ellipse cx="190" cy="236" rx="150" ry="10" fill="#c8241a"/>
+    <g transform="rotate(-14 130 150)">
+      <path d="M78 52h104l-10 172a10 10 0 0 1-10 9H98a10 10 0 0 1-10-9z" fill="#fff8ef" opacity=".35"/>
+      <path d="M84 92h92l-7 130a8 8 0 0 1-8 8H99a8 8 0 0 1-8-8z" fill="#ffd23f"/>
+      <path d="M150 92h26l-7 130a8 8 0 0 1-8 8h-12z" fill="#f2b705"/>
+      <path d="M72 70c0-22 22-30 34-24 8-14 34-16 44-2 14-8 38 0 36 24 0 10-8 18-18 18H90c-10 0-18-6-18-16z" fill="#fff8ef"/>
+      <path d="M182 104h14a22 22 0 0 1 22 22v40a22 22 0 0 1-22 22h-17l1-16h14a8 8 0 0 0 8-8v-36a8 8 0 0 0-8-8h-14z" fill="#fff8ef" opacity=".55"/>
+      <circle cx="112" cy="150" r="5" fill="#fff8ef" opacity=".7"/><circle cx="130" cy="186" r="4" fill="#fff8ef" opacity=".7"/><circle cx="104" cy="200" r="3" fill="#fff8ef" opacity=".7"/>
+      <path d="M96 100v116" stroke="#fff8ef" stroke-width="6" stroke-linecap="round" opacity=".5"/>
+    </g>
+    <g transform="rotate(14 260 150)">
+      <path d="M210 40h100c0 60-20 96-50 98-30-2-50-38-50-98z" fill="#fff8ef" opacity=".35"/>
+      <path d="M213 74h94c-4 40-22 62-47 63-25-1-43-23-47-63z" fill="#8a0f2e"/>
+      <path d="M270 74h37c-4 40-22 62-47 63 14-6 10-40 10-63z" fill="#6b0a22"/>
+      <rect x="255" y="136" width="10" height="72" rx="4" fill="#fff8ef"/>
+      <ellipse cx="260" cy="214" rx="34" ry="8" fill="#fff8ef"/>
+      <path d="M222 80c2 22 10 38 22 48" stroke="#fff8ef" stroke-width="6" stroke-linecap="round" fill="none" opacity=".5"/>
+    </g>
+    <g fill="#ffd23f"><path d="M190 20l6 18-6 4-6-4z"/><path d="M160 30l12 12-3 6-7-2z"/><path d="M220 30l-12 12 3 6 7-2z"/></g>
+    <g fill="#fff8ef"><circle cx="176" cy="60" r="5"/><circle cx="206" cy="54" r="4"/><circle cx="196" cy="72" r="3"/></g>
+  </svg>
+  <h1 class="logo">Trinque</h1>
+  <p class="tag">Le jeu à boire gratuit. Pour de vrai.</p>
+  <div class="foot">
+    <button class="btn sun" id="go">Jouer</button>
+    <button class="btn lite" id="resume" hidden>Reprendre la partie</button>
+    <button class="btn lite" id="toinstall">Installer l'appli sur mon téléphone</button>
+    <p class="small">Réservé aux 18 ans et plus. L'abus d'alcool est dangereux pour la santé : buvez de l'eau entre deux tours, et ça marche aussi avec un soft.</p>
+  </div>
+</section>
+
+<section id="players" class="scr">
+  <div class="top"><button class="ic" data-go="home" aria-label="Retour"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><h2>Qui joue ?</h2></div>
+  <form class="add" id="addf">
+    <input id="pname" maxlength="18" placeholder="Prénom" autocomplete="off" autocapitalize="words" enterkeyhint="done" aria-label="Prénom du joueur">
+    <button class="btn" type="submit">Ajouter</button>
+  </form>
+  <ul id="plist"></ul>
+  <p class="empty" id="pempty">Ajoute au moins 2 joueurs. Les prénoms restent sur ce téléphone pour la prochaine fois.</p>
+  <div class="foot"><button class="btn sun" id="tomodes" disabled>Suivant</button></div>
+</section>
+
+<section id="modes" class="scr">
+  <div class="top"><button class="ic" data-go="players" aria-label="Retour"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><h2>Modes</h2></div>
+  <div id="mlist"></div>
+  <p class="lbl">Intensité</p>
+  <div class="seg" id="intens"><button data-v="1">Tranquille</button><button data-v="2">Normal</button><button data-v="3">Fort</button></div>
+  <p class="lbl">Durée</p>
+  <div class="seg four" id="len"><button data-v="30">30</button><button data-v="60">60</button><button data-v="100">100</button><button data-v="0">∞</button></div>
+  <div class="foot"><button class="btn sun" id="start">C'est parti</button></div>
+</section>
+
+<section id="game" class="scr">
+  <div class="top">
+    <button class="ic" id="quit" aria-label="Quitter la partie"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <span id="count"></span>
+    <button class="ic" id="skip" aria-label="Passer la carte"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l7 7-7 7M13 5l7 7-7 7"/></svg></button>
+  </div>
+  <div id="rules"></div>
+  <div id="stage"><button id="card" aria-live="polite"></button></div>
+  <div class="ctr">
+    <button class="btn lite" id="back" aria-label="Carte précédente"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg></button>
+    <button class="btn" id="next">Carte suivante</button>
+  </div>
+</section>
+
+<section id="end" class="scr">
+  <h2>Partie finie</h2>
+  <p>Qui a le plus trinqué ce soir ?</p>
+  <div id="stats"></div>
+  <div class="foot">
+    <button class="btn sun" id="again">Rejouer</button>
+    <button class="btn lite" data-go="modes">Changer de modes</button>
+  </div>
+</section>
+
+<section id="install" class="scr">
+  <div class="top"><button class="ic" data-go="home" aria-label="Retour"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><h2>Installer Trinque</h2></div>
+  <p style="margin:0 0 14px">Gratuit, 10 secondes, sans App Store. Trinque s'ajoute à ton écran d'accueil comme une vraie appli, en plein écran.</p>
+  <button class="btn sun" id="oneclick" hidden style="margin-bottom:16px">Installer maintenant</button>
+  <div class="tabs" id="ostabs"><button data-os="ios">iPhone</button><button data-os="and">Android</button></div>
+  <ol class="steps" id="st-ios">
+    <li><b>Ouvre cette page dans Safari</b><span>Si tu es dans Instagram, TikTok ou Snapchat, touche ⋯ puis « Ouvrir dans le navigateur ».</span></li>
+    <li><b>Touche le bouton Partager</b><span><span class="key"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>Partager</span> en bas de l'écran (ou en haut sur iPad).</span></li>
+    <li><b>Choisis « Sur l'écran d'accueil »</b><span>Fais défiler la liste si tu ne le vois pas tout de suite.</span></li>
+    <li><b>Touche « Ajouter »</b><span>L'icône Trinque apparaît avec tes autres applis.</span></li>
+  </ol>
+  <ol class="steps" id="st-and" hidden>
+    <li><b>Ouvre cette page dans Chrome</b><span>Si tu es dans une appli (Instagram, TikTok…), touche ⋮ puis « Ouvrir dans Chrome ».</span></li>
+    <li><b>Touche le menu</b><span><span class="key">⋮</span> en haut à droite.</span></li>
+    <li><b>Choisis « Installer l'appli »</b><span>Ou « Ajouter à l'écran d'accueil » selon ton téléphone.</span></li>
+    <li><b>Confirme</b><span>Trinque s'installe et se lance comme une appli.</span></li>
+  </ol>
+  <p class="note" id="instnote">Déjà installée ? Lance Trinque depuis ton écran d'accueil : tes joueurs et ta partie en cours sont gardés.</p>
+</section>
+
+<div id="adbox" role="dialog" aria-modal="true" aria-label="Pause">
+  <span class="lab">Pause · Trinque reste gratuit grâce à la pub</span>
+  <div id="adslot"></div>
+  <button class="btn sun" id="adnext" disabled>Continuer</button>
+</div>
+
+<div id="gate" role="dialog" aria-modal="true" aria-labelledby="gt">
+  <div class="box">
+    <h2 id="gt">18 ans ?</h2>
+    <p>Trinque contient des défis pour adultes et parle d'alcool. Tu confirmes avoir 18 ans ou plus ?</p>
+    <button class="btn" id="gyes">J'ai 18 ans ou plus</button>
+    <button class="btn lite" id="gno">Non</button>
+  </div>
+</div>
+
+<script src="cards.js"></script>
+<script>
+{
+// ===== Réglages pub =====
+// every : une pause pub toutes les N cartes (0 = jamais). wait : secondes avant de pouvoir continuer.
+// client / slot : identifiants Google AdSense (ca-pub-… et numéro de bloc). Vides = pause « maison » sans pub.
+const ADS = { every: 10, wait: 5, client: '', slot: '' };
+
+const $ = id => document.getElementById(id);
+const KIND = {
+  action:['Action','#ff4430'], defi:['Défi','#e0218a'], vote:['Vote','#2f6bff'], jamais:["Je n'ai jamais",'#ff8a00'],
+  pref:['Tu préfères','#0a8fb8'], regle:['Nouvelle règle','#00a39a'], fin:['Fin de règle','#00a39a'],
+  jeu:['Mini-jeu','#7a3cff'], verite:['Vérité','#d6336c'], duel:['Duel','#1d1010'], tous:['Tout le monde','#f2a900']
+};
+const MCOL = {apero:'#ffb000',soiree:'#ff4430',chaos:'#7a3cff',confess:'#d6336c',hot:'#e0218a',hard:'#1d1010'};
+const ADULT = ['hot','hard'];
+
+const store = {
+  get(k,d){try{const v=localStorage.getItem('trinque.'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},
+  set(k,v){try{localStorage.setItem('trinque.'+k,JSON.stringify(v))}catch(e){}}
+};
+
+let S = {
+  screen:'home', players:store.get('players',[]), modes:store.get('modes',['apero','soiree']),
+  intens:store.get('intens',2), len:store.get('len',60), adult:store.get('adult',false),
+  deck:[], pos:0, shown:[], rules:[], hits:{}, cur:null
+};
+
+const esc = s => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuffle = a => {for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const save = () => {store.set('players',S.players);store.set('modes',S.modes);store.set('intens',S.intens);store.set('len',S.len);store.set('adult',S.adult);store.set('game',S.screen==='game'?S:null)};
+
+function show(id){
+  S.screen=id;
+  document.querySelectorAll('.scr').forEach(s=>s.classList.toggle('on',s.id===id));
+  if(id==='players') drawPlayers();
+  if(id==='modes') drawModes();
+  if(id==='home') $('resume').hidden=!(store.get('game',null)||{}).deck;
+  window.scrollTo(0,0); save();
+}
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>show(b.dataset.go));
+
+/* joueurs */
+function drawPlayers(){
+  $('plist').innerHTML=S.players.map((p,i)=>`<li>${esc(p)}<button data-i="${i}" aria-label="Retirer ${esc(p)}">×</button></li>`).join('');
+  $('pempty').hidden=S.players.length>=2;
+  $('tomodes').disabled=S.players.length<2;
+}
+$('addf').onsubmit=e=>{
+  e.preventDefault();
+  const v=$('pname').value.trim().replace(/\s+/g,' ');
+  if(v && !S.players.some(p=>p.toLowerCase()===v.toLowerCase()) && S.players.length<20){S.players.push(v)}
+  $('pname').value=''; $('pname').focus(); drawPlayers(); save();
+};
+$('plist').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.players.splice(+b.dataset.i,1);drawPlayers();save()};
+$('tomodes').onclick=()=>show('modes');
+
+/* modes */
+function drawModes(){
+  $('mlist').innerHTML=MODES.map(m=>`<button class="mode" data-m="${m.id}" aria-pressed="${S.modes.includes(m.id)}"><span class="sw" style="background:${MCOL[m.id]}">${m.name[0]}</span><span><b>${m.name}${ADULT.includes(m.id)?' · 18+':''}</b><span>${m.desc}</span></span><span class="ck"></span></button>`).join('');
+  document.querySelectorAll('#intens button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.v===S.intens));
+  document.querySelectorAll('#len button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.v===S.len));
+  $('start').disabled=!S.modes.length;
+}
+$('mlist').onclick=e=>{
+  const b=e.target.closest('.mode');if(!b)return;const m=b.dataset.m;
+  S.modes=S.modes.includes(m)?S.modes.filter(x=>x!==m):[...S.modes,m];drawModes();save();
+};
+$('intens').onclick=e=>{const b=e.target.closest('button');if(b){S.intens=+b.dataset.v;drawModes();save()}};
+$('len').onclick=e=>{const b=e.target.closest('button');if(b){S.len=+b.dataset.v;drawModes();save()}};
+
+/* deck */
+const needs = x => (x.match(/\{p(\d)\}/g)||[]).reduce((n,t)=>Math.max(n,+t[2]),0);
+function build(){
+  const n=S.players.length, out=[];
+  for(const m of S.modes){
+    const d=DECK[m]; if(!d) continue;
+    (d.vote||[]).forEach(q=>out.push({t:'vote',x:`Qui est le plus susceptible de ${q} ? À 3, tout le monde pointe quelqu'un. Le plus désigné boit {g2}.`}));
+    (d.jamais||[]).forEach(q=>out.push({t:'jamais',x:`Je n'ai jamais ${q}. Ceux qui l'ont fait boivent {g${m==='hard'||m==='hot'?2:1}}.`}));
+    (d.pref||[]).forEach(([a,b])=>out.push({t:'pref',x:`Tu préfères ${a}, ou ${b} ? À 3, tout le monde répond en même temps. La minorité boit {g1}.`}));
+    (d.cards||[]).forEach(c=>out.push({...c}));
+  }
+  let deck=shuffle(out.filter(c=>needs(c.x)<=n && needs(c.r||'')<=n));
+  // évite deux cartes du même type à la suite
+  for(let i=1;i<deck.length;i++){
+    if(deck[i].t===deck[i-1].t){const j=deck.findIndex((c,k)=>k>i&&c.t!==deck[i-1].t);if(j>0)[deck[i],deck[j]]=[deck[j],deck[i]]}
+  }
+  if(S.len) deck=deck.slice(0,S.len);
+  return deck;
+}
+
+function gor(n){
+  const v = S.intens===1?Math.max(1,n-1):S.intens===3?Math.min(6,n+1):n;
+  return `${v} gorgée${v>1?'s':''}`;
+}
+function pickPlayers(k){
+  // le joueur principal est celui qui a été le moins ciblé
+  const ps=shuffle([...S.players]).sort((a,b)=>(S.hits[a]||0)-(S.hits[b]||0));
+  const p1=ps[0], rest=shuffle(ps.slice(1));
+  const sel=[p1,...rest].slice(0,k);
+  if(p1) S.hits[p1]=(S.hits[p1]||0)+1;
+  return sel;
+}
+function fill(x,ps){
+  return esc(x).replace(/\{p(\d)\}/g,(_,i)=>`<b>${esc(ps[i-1]||'?')}</b>`).replace(/\{g(\d)\}/g,(_,n)=>gor(+n));
+}
+
+function draw(){
+  // une règle arrive à échéance ?
+  const done=S.rules.findIndex(r=>r.left<=0);
+  if(done>=0){const r=S.rules.splice(done,1)[0];return {t:'fin',h:r.end}}
+  if(S.pos>=S.deck.length) return null;
+  const c=S.deck[S.pos++];
+  if(c.t==='regle' && S.rules.length>=2){S.deck.push(c);return draw()}
+  const ps=pickPlayers(Math.max(needs(c.x),needs(c.r||'')));
+  const card={t:c.t,h:fill(c.x,ps)};
+  if(c.t==='regle') S.rules.push({id:Date.now(),txt:card.h,end:fill(c.r||'La règle est terminée.',ps),left:7+(Math.random()*7|0)});
+  return card;
+}
+
+function render(){
+  const c=S.cur, k=KIND[c.t]||KIND.action, el=$('card');
+  el.innerHTML=`<span class="kind" style="background:${k[1]}">${k[0]}</span><span class="txt">${c.h}</span><span class="hint"><span>Touche la carte pour continuer</span><span>${S.shown.length}</span></span><span class="blob" style="background:${k[1]}"></span>`;
+  el.classList.remove('pop'); void el.offsetWidth; el.classList.add('pop');
+  $('count').textContent=S.len?`Carte ${Math.min(S.pos,S.deck.length)} / ${S.deck.length}`:`Carte ${S.shown.length}`;
+  $('rules').innerHTML=S.rules.map(r=>`<span>${r.txt.replace(/<[^>]+>/g,'')}</span>`).join('');
+  $('back').disabled=S.shown.length<2;
+}
+
+function next(){
+  S.shown.push(JSON.stringify({pos:S.pos,rules:S.rules,hits:S.hits,cur:S.cur}));
+  S.rules.forEach(r=>r.left--);
+  let c=draw();
+  if(!c && !S.len){S.deck=build();S.pos=0;c=draw()}
+  if(!c) return finish();
+  S.cur=c; render(); save();
+  S.sinceAd=(S.sinceAd||0)+1;
+  if(ADS.every && S.sinceAd>=ADS.every){S.sinceAd=0;showAd()}
+}
+
+/* pause pub */
+const HOUSE = [
+  ['Un verre d\'eau ?','Le meilleur joueur est celui qui tient jusqu\'au bout. Une gorgée d\'eau pour tout le monde.'],
+  ['Installe Trinque','Ajoute-le à ton écran d\'accueil depuis le menu de ton navigateur : il s\'ouvre en plein écran, comme une appli.'],
+  ['Fais tourner','Trinque est gratuit. Envoie le lien au groupe de la prochaine soirée.']
+];
+let adLoaded=false, houseI=0;
+function showAd(){
+  const slot=$('adslot');
+  if(ADS.client && ADS.slot){
+    slot.innerHTML=`<ins class="adsbygoogle" style="display:inline-block;width:300px;height:250px" data-ad-client="${esc(ADS.client)}" data-ad-slot="${esc(ADS.slot)}"></ins>`;
+    try{
+      if(!adLoaded){const s=document.createElement('script');s.async=true;s.crossOrigin='anonymous';s.src='https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client='+encodeURIComponent(ADS.client);document.head.appendChild(s);adLoaded=true}
+      (window.adsbygoogle=window.adsbygoogle||[]).push({});
+    }catch(e){house(slot)}
+  } else house(slot);
+  $('adbox').classList.add('on');
+  let t=ADS.wait; const b=$('adnext'); b.disabled=true; b.textContent=`Continuer dans ${t}`;
+  const iv=setInterval(()=>{t--; if(t<=0){clearInterval(iv);b.disabled=false;b.textContent='Continuer';b.focus()} else b.textContent=`Continuer dans ${t}`},1000);
+}
+function house(slot){const [h,p]=HOUSE[houseI++%HOUSE.length];slot.innerHTML=`<div class="house"><h2>${h}</h2><p>${p}</p></div>`}
+$('adnext').onclick=()=>$('adbox').classList.remove('on');
+
+/* installation */
+const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone===true;
+if(standalone) $('toinstall').hidden=true;
+let deferred=null;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;$('oneclick').hidden=false});
+$('oneclick').onclick=async()=>{if(!deferred)return;deferred.prompt();try{await deferred.userChoice}catch(e){}deferred=null;$('oneclick').hidden=true};
+function setOS(os){
+  document.querySelectorAll('#ostabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.os===os));
+  $('st-ios').hidden=os!=='ios'; $('st-and').hidden=os!=='and';
+}
+$('ostabs').onclick=e=>{const b=e.target.closest('button');if(b)setOS(b.dataset.os)};
+setOS(/android/i.test(navigator.userAgent)?'and':'ios');
+$('toinstall').onclick=()=>show('install');
+try{ if('serviceWorker' in navigator && location.protocol==='https:') navigator.serviceWorker.register('sw.js').catch(()=>{}) }catch(e){}
+function back(){
+  if(S.shown.length<2) return;
+  const p=JSON.parse(S.shown.pop());
+  S.pos=p.pos;S.rules=p.rules;S.hits=p.hits;S.cur=p.cur;
+  render(); save();
+}
+function begin(){
+  if(S.modes.some(m=>ADULT.includes(m)) && !S.adult){$('gate').classList.add('on');$('gyes').focus();return}
+  S.deck=build(); S.pos=0; S.shown=[]; S.rules=[]; S.hits={}; S.cur=null; S.sinceAd=0;
+  show('game'); S.shown=[]; next(); S.shown=[JSON.stringify({pos:0,rules:[],hits:{},cur:null})];
+  $('back').disabled=true;
+}
+function finish(){
+  const rows=Object.entries(S.hits).sort((a,b)=>b[1]-a[1]);
+  $('stats').innerHTML=rows.map(([p,n],i)=>`<div><span>${i===0?'Champion':'#'+(i+1)}</span><i>${esc(p)}</i><em>${n} carte${n>1?'s':''}</em></div>`).join('');
+  store.set('game',null); show('end');
+}
+
+$('go').onclick=()=>show(S.players.length>=2?'modes':'players');
+$('resume').onclick=()=>{const g=store.get('game',null);if(g&&g.deck){Object.assign(S,g);show('game');render()}};
+$('start').onclick=begin;
+$('again').onclick=begin;
+$('card').onclick=next; $('next').onclick=next; $('skip').onclick=next; $('back').onclick=back;
+$('quit').onclick=()=>{store.set('game',null);S.screen='home';show('modes')};
+$('gyes').onclick=()=>{S.adult=true;save();$('gate').classList.remove('on');begin()};
+$('gno').onclick=()=>{S.modes=S.modes.filter(m=>!ADULT.includes(m));$('gate').classList.remove('on');drawModes();save()};
+addEventListener('keydown',e=>{
+  if(S.screen!=='game'||$('gate').classList.contains('on')||$('adbox').classList.contains('on'))return;
+  if(e.key===' '||e.key==='ArrowRight'){e.preventDefault();next()}
+  if(e.key==='ArrowLeft'){e.preventDefault();back()}
+});
+
+// reprise après rechargement de version (hôte Claude) ou au lancement
+function start(d){
+  if(d && d.screen){Object.assign(S,d)}
+  if(S.screen==='game' && S.cur){show('game');render()} else show(S.screen==='game'?'home':S.screen||'home');
+}
+window.claude?.hot?.snapshot?.(()=>S);
+window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? null);
+}
+</script>
+</body>
+</html>
