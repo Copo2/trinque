@@ -1,6 +1,6 @@
 // Trinque — cache hors connexion. Change VERSION à chaque mise à jour des fichiers.
-const VERSION = 'trinque-v3';
-const FILES = ['./', 'index.html', 'cards.js', 'manifest.json', 'icon.svg', 'icon-180.png', 'icon-192.png', 'icon-512.png'];
+const VERSION = 'trinque-v4';
+const FILES = ['./', 'index.html', 'manifest.json', 'icon.svg', 'icon-180.png', 'icon-192.png', 'icon-512.png', 'cards/00-modes.js', 'cards/05-base.js', 'cards/10-apero.js', 'cards/20-soiree.js', 'cards/30-chaos.js', 'cards/40-confess.js', 'cards/50-couple.js', 'cards/60-hot.js', 'cards/70-hard.js', 'cards/80-extras.js'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(VERSION).then(c => c.addAll(FILES))); self.skipWaiting(); });
 self.addEventListener('activate', e => {
   e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== VERSION).map(k => caches.delete(k)))));

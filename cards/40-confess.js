@@ -1,0 +1,66 @@
+// Confessions — ajouts v2.
+addCards('confess', {
+  vote: [
+    "garder rancune le plus longtemps", "avoir déjà lu le journal intime de quelqu'un", "être secrètement amoureux de quelqu'un ici",
+    "avoir pleuré cette semaine", "avoir un compte Instagram secret", "regretter une rupture", "avoir menti à quelqu'un ici aujourd'hui",
+    "avoir le plus de squelettes dans le placard", "avoir déjà fait un mauvais coup à un ami", "faire semblant d'aller bien",
+    "connaître tous les potins", "avoir déjà ghosté quelqu'un ici", "se remettre avec un ex", "avoir eu un crush sur un ami de ses parents",
+    "garder un secret toute sa vie", "être le plus jaloux en couple", "avoir déjà fouillé un téléphone", "avoir des regrets sur ses études",
+    "dire « je t'aime » en premier", "s'excuser le moins souvent"
+  ],
+  jamais: [
+    "lu les messages de quelqu'un sans qu'il le sache", "regretté d'avoir dit « je t'aime »", "eu une relation secrète",
+    "aimé quelqu'un qui ne m'aimait pas", "pleuré à cause d'un message", "eu envie de tout plaquer", "été amoureux d'un ou une ami",
+    "gardé un cadeau d'un ex", "fait semblant d'être heureux pour quelqu'un", "eu honte de mes parents", "volé de l'argent à ma famille",
+    "triché en couple, même un peu", "écrit un message à quelqu'un que je n'ai jamais envoyé", "été soulagé d'une rupture",
+    "dit du mal de quelqu'un juste après l'avoir serré dans mes bras", "été jaloux du succès d'un ami", "menti sur mon passé pour plaire",
+    "eu une crise de larmes au travail ou en cours", "envoyé un message pour rendre quelqu'un jaloux", "stalké le nouveau partenaire d'un ex",
+    "pensé que je ne trouverais jamais personne", "fait une erreur qui a blessé quelqu'un ici", "eu peur de mourir seul",
+    "voulu changer de vie du jour au lendemain", "regretté une amitié perdue", "été trop fier pour m'excuser", "caché une relation à mes amis",
+    "fait une thérapie", "été tenté de tromper", "pardonné une trahison"
+  ],
+  pref: [
+    ["connaître le pire secret de chaque personne ici", "que tout le monde connaisse ton pire secret"],
+    ["revivre ta pire rupture", "revivre ta pire honte"], ["être aimé sans aimer", "aimer sans être aimé"],
+    ["pardonner une trahison", "couper les ponts"], ["savoir ce que ton ex pense de toi", "savoir ce que tes amis pensent de toi"],
+    ["effacer ton premier amour", "effacer ton pire ex"], ["une vérité qui blesse", "un mensonge qui rassure"],
+    ["que ton journal soit lu à ton mariage", "que tes messages soient lus à ton enterrement"],
+    ["perdre ton meilleur ami", "perdre l'amour de ta vie"], ["être seul et libre", "en couple et étouffé"],
+    ["tout savoir sur ton partenaire", "garder un peu de mystère"], ["avoir des regrets", "avoir des remords"]
+  ],
+  cards: [
+    { t: "verite", x: "{p1}, quelle est la chose que tu aimerais que {p2} sache sur toi ?" },
+    { t: "verite", x: "{p1}, quel est le moment où tu t'es senti le plus seul ?" },
+    { t: "verite", x: "{p1}, as-tu déjà été amoureux de quelqu'un qui est ici ? Refuse : {g3}." },
+    { t: "verite", x: "{p1}, quelle est la pire chose que tu aies dite à un ex ?" },
+    { t: "verite", x: "{p1}, qu'est-ce que tu n'as jamais pardonné ?" },
+    { t: "verite", x: "{p1}, quelle est ta plus grande insécurité ?" },
+    { t: "verite", x: "{p1}, quelle décision regrettes-tu le plus ?" },
+    { t: "verite", x: "{p1}, as-tu déjà eu des sentiments pour le partenaire d'un ami ? Refuse : {g3}." },
+    { t: "verite", x: "{p1}, qui t'a le plus déçu dans ta vie ?" },
+    { t: "verite", x: "{p1}, quel compliment aimerais-tu entendre plus souvent ?" },
+    { t: "verite", x: "{p1}, quelle rumeur sur toi est vraie ? Refuse : {g3}." },
+    { t: "verite", x: "{p1}, de quoi as-tu le plus honte cette année ?" },
+    { t: "verite", x: "{p1}, qui ici te connaît le moins, à ton avis ?" },
+    { t: "verite", x: "{p1}, as-tu déjà pensé à quitter ton couple ? Pourquoi ?" },
+    { t: "verite", x: "{p1}, quelle est la dernière fois que tu as menti à tes parents ?" },
+    { t: "verite", x: "{p1}, si tu pouvais dire une chose à ton ex sans conséquence, ce serait quoi ?" },
+    { t: "verite", x: "{p1}, quel est ton plus gros défaut en amitié ?" },
+    { t: "verite", x: "{p1}, qui ici aimerais-tu avoir comme confident ?" },
+    { t: "verite", x: "{p1}, le secret le plus lourd que tu gardes pour quelqu'un d'autre, sans donner de nom ?" },
+    { t: "verite", x: "{p1}, as-tu déjà fait semblant de ne pas recevoir un message de quelqu'un ici ?" },
+    { t: "verite", x: "{p1}, sur 10, à quel point es-tu heureux en ce moment ? Explique." },
+    { t: "verite", x: "{p1}, quelle est la personne que tu stalkes le plus sur les réseaux ?" },
+    { t: "verite", x: "{p1}, ton plus grand rêve que tu n'as jamais dit à voix haute ?" },
+    { t: "verite", x: "{p1}, as-tu déjà dit « je t'aime » sans le penser ? À qui ?" },
+    { t: "action", x: "{p1}, dis à {p2} une chose que tu n'as jamais osé lui dire. Refus : {g3}." },
+    { t: "action", x: "{p1}, montre la dernière photo que tu as supprimée (si elle est dans la corbeille). Refus : {g3}." },
+    { t: "action", x: "{p1}, donne une note sur 10 à ta dernière relation, et justifie." },
+    { t: "tous", x: "Ceux qui ont déjà pleuré à cause de quelqu'un dans cette pièce boivent {g2}." },
+    { t: "tous", x: "Ceux qui ont un secret que personne ici ne connaît boivent {g1}. Honnêteté obligatoire." },
+    { t: "tous", x: "Ceux qui pensent encore à un ex boivent {g2}." },
+    { t: "jeu", x: "Le confessionnal : chacun écrit un secret anonyme sur son téléphone, {p1} les lit à voix haute. Les autres devinent qui. Bien deviné : l'auteur boit {g2}." },
+    { t: "jeu", x: "Qui me connaît le mieux : {p1} pose une question sur lui-même. Ceux qui se trompent boivent {g1}." },
+    { t: "regle", x: "Pacte de vérité : si quelqu'un est pris en flagrant délit de mensonge, il boit {g3}.", r: "Fin du pacte de vérité." }
+  ]
+});

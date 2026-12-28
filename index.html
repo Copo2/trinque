@@ -4,7 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Trinque</title>
-<meta name="claude:search" content="Trinque est un jeu à boire gratuit pour soirées entre amis : on entre les prénoms des joueurs, on choisit des modes (Apéro, Soirée, Chaos, Confessions, Hot, Hard) et on tire des cartes de défis, votes, je n'ai jamais, vérités et règles qui durent plusieurs tours. Grandes cartes colorées sur fond rouge tomate, façon affiche de bar. Genre party game, action ou vérité.">
+<meta name="claude:search" content="Trinque est un jeu à boire gratuit pour soirées entre amis, avec plus de 1 000 cartes et six jeux : le mélange Trinque, Action ou vérité, Je n'ai jamais, Qui pourrait, Tu préfères et Imposteur. On entre les prénoms, on choisit les niveaux (Apéro, Soirée, Chaos, Confessions, Couple, Hot, Hard) et on tire de grandes cartes colorées sur fond rouge tomate, façon affiche de bar. Cartes perso, chrono, recettes de cocktails. Genre party game, action ou vérité.">
+<meta name="description" content="Trinque, le jeu à boire 100 % gratuit : plus de 1 000 cartes, 6 jeux (Action ou vérité, Je n'ai jamais, Qui pourrait, Tu préfères, Imposteur), modes Couple, Hot et Hard. Sans abonnement, s'installe comme une appli.">
+<meta property="og:title" content="Trinque — le jeu à boire gratuit">
+<meta property="og:description" content="Plus de 1 000 cartes, 6 jeux, modes Hot et Hard. Gratuit, sans abonnement.">
+<meta property="og:image" content="icon-512.png">
 <meta name="theme-color" content="#ff4430">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Trinque">
@@ -20,44 +24,58 @@
 [hidden]{display:none!important}
 html,body{height:100%}
 body{margin:0;background:var(--red);color:var(--ink);font:16px/1.5 Rubik,system-ui,sans-serif;overflow-x:clip}
-h1,h2,.logo{font-family:"Lilita One",Impact,sans-serif;font-weight:400;line-height:1.05;margin:0}
+h1,h2,h3,.logo{font-family:"Lilita One",Impact,sans-serif;font-weight:400;line-height:1.05;margin:0}
 button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
-button:focus-visible,input:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
-.scr{display:none;min-height:100%;padding:max(20px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(20px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));flex-direction:column;max-width:560px;margin:0 auto}
+button:focus-visible,input:focus-visible,textarea:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.scr{display:none;min-height:100%;padding:max(20px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(20px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));flex-direction:column;max-width:600px;margin:0 auto}
 .scr.on{display:flex}
-.btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:56px;padding:0 24px;border-radius:18px;background:var(--ink);color:var(--paper);font-weight:700;font-size:18px;box-shadow:0 5px 0 rgba(0,0,0,.28);transition:transform .08s}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:56px;padding:0 22px;border-radius:18px;background:var(--ink);color:var(--paper);font-weight:700;font-size:18px;box-shadow:0 5px 0 rgba(0,0,0,.28);transition:transform .08s;text-align:center}
 .btn:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(0,0,0,.28)}
 .btn.lite{background:var(--paper);color:var(--ink)}
 .btn.sun{background:var(--sun);color:var(--ink)}
+.btn.ghost{background:rgba(0,0,0,.18);color:var(--paper);box-shadow:none}
 .btn[disabled]{opacity:.45;pointer-events:none}
 .top{display:flex;align-items:center;gap:12px;margin-bottom:18px;color:var(--paper)}
 .top h2{font-size:34px;flex:1}
-.ic{width:44px;height:44px;border-radius:14px;background:rgba(0,0,0,.18);color:var(--paper);display:grid;place-items:center;font-size:22px;font-weight:700}
+.ic{width:44px;height:44px;border-radius:14px;background:rgba(0,0,0,.18);color:var(--paper);display:grid;place-items:center;font-size:22px;font-weight:700;flex:none}
 .ic svg{width:22px;height:22px}
 .foot{margin-top:auto;padding-top:18px;display:grid;gap:10px}
-.small{font-size:13px;color:rgba(255,248,239,.85);text-align:center;margin:0}
+.row2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.small{font-size:13px;color:rgba(255,248,239,.88);text-align:center;margin:0}
+.lead{color:var(--paper);margin:0 0 14px}
 
 /* accueil */
 #home{justify-content:center;text-align:center;color:var(--paper)}
 #home .logo{font-size:clamp(64px,19vw,104px);letter-spacing:.5px;text-shadow:0 6px 0 var(--deep)}
 #home .tag{font-size:18px;margin:6px 0 0;opacity:.95}
 #art{width:min(100%,380px);margin:8px auto 10px;display:block}
-#home .foot{max-width:380px;width:100%;margin:22px auto 0}
+#home .foot{max-width:400px;width:100%;margin:22px auto 0}
+.badges{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:12px}
+.badges span{background:rgba(0,0,0,.18);border-radius:999px;padding:4px 12px;font-size:14px;font-weight:700}
 
 /* joueurs */
 .add{display:flex;gap:8px}
 .add input{flex:1;min-height:56px;border:0;border-radius:18px;padding:0 18px;font:inherit;font-size:18px;background:var(--paper);color:var(--ink)}
-.add .btn{padding:0 20px}
 #plist{list-style:none;padding:0;margin:16px 0 0;display:flex;flex-wrap:wrap;gap:8px}
 #plist li{display:flex;align-items:center;gap:4px;background:var(--paper);border-radius:999px;padding:4px 4px 4px 16px;font-weight:700;font-size:17px;box-shadow:0 3px 0 rgba(0,0,0,.2)}
 #plist li button{width:36px;height:36px;border-radius:50%;color:var(--mute);font-size:20px}
 .empty{color:var(--paper);opacity:.9;margin-top:18px}
 
-/* modes */
+/* jeux */
+#glist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.gt{display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:left;border-radius:22px;padding:14px;min-height:150px;color:#fff;box-shadow:0 5px 0 rgba(0,0,0,.22);position:relative;overflow:hidden}
+.gt svg{width:46px;height:46px}
+.gt h3{font-size:22px;margin-top:auto}
+.gt span{font-size:13.5px;line-height:1.3;opacity:.95}
+.gt.wide{grid-column:1/-1;min-height:118px;flex-direction:row;align-items:center;gap:14px}
+.gt.wide h3{margin:0;font-size:28px}
+.gt.wide div{display:grid;gap:4px}
+
+/* réglages */
 #mlist{display:grid;gap:10px}
-.mode{display:flex;align-items:center;gap:14px;text-align:left;background:var(--paper);border-radius:20px;padding:14px 16px;box-shadow:0 4px 0 rgba(0,0,0,.2);border:3px solid transparent}
-.mode .sw{width:46px;height:46px;border-radius:14px;flex:none;display:grid;place-items:center;font-family:"Lilita One";font-size:22px;color:#fff}
-.mode b{display:block;font-size:19px}
+.mode{display:flex;align-items:center;gap:14px;text-align:left;background:var(--paper);border-radius:20px;padding:12px 14px;box-shadow:0 4px 0 rgba(0,0,0,.2);border:3px solid transparent}
+.mode .sw{width:44px;height:44px;border-radius:14px;flex:none;display:grid;place-items:center;font-family:"Lilita One";font-size:22px;color:#fff}
+.mode b{display:block;font-size:18px}
 .mode span{font-size:14px;color:var(--mute);line-height:1.35;display:block}
 .mode .ck{margin-left:auto;width:28px;height:28px;border-radius:50%;border:3px solid #d8c8c0;flex:none}
 .mode[aria-pressed=true]{border-color:var(--ink)}
@@ -65,27 +83,57 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--ink);outline-of
 .lbl{color:var(--paper);font-weight:700;margin:18px 0 8px}
 .seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;background:rgba(0,0,0,.18);padding:5px;border-radius:18px}
 .seg.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+.seg.two{grid-template-columns:repeat(2,minmax(0,1fr))}
 .seg button{min-height:46px;border-radius:14px;color:var(--paper);font-weight:700;font-size:15px}
 .seg button[aria-pressed=true]{background:var(--paper);color:var(--ink)}
+.cnt{color:var(--paper);font-size:14px;opacity:.9;margin:8px 2px 0}
 
 /* partie */
-#game{padding-bottom:max(16px,env(safe-area-inset-bottom))}
 #game .top{margin-bottom:12px}
 #count{flex:1;text-align:center;font-weight:700;font-size:15px}
-#rules{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;min-height:0}
+#rules{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
 #rules span{background:rgba(0,0,0,.2);color:var(--paper);font-size:13px;border-radius:10px;padding:5px 10px;line-height:1.3}
 #stage{flex:1;display:flex;align-items:center;justify-content:center;padding:6px 0 14px}
-#card{width:100%;min-height:min(62vh,520px);background:var(--paper);border-radius:30px;padding:26px 24px 22px;display:flex;flex-direction:column;box-shadow:0 10px 0 rgba(0,0,0,.22);text-align:left;position:relative;overflow:hidden}
-#card .kind{align-self:flex-start;color:#fff;font-family:"Lilita One";font-size:20px;padding:6px 14px;border-radius:12px}
-#card .txt{font-size:clamp(23px,6.4vw,31px);line-height:1.25;font-weight:500;margin:auto 0;padding:22px 0}
+#card{width:100%;min-height:min(62vh,520px);background:var(--paper);border-radius:30px;padding:26px 24px 22px;display:flex;flex-direction:column;box-shadow:0 10px 0 rgba(0,0,0,.22);text-align:left;position:relative;overflow:hidden;cursor:pointer;user-select:none}
+#card .kind{align-self:flex-start;color:#fff;font-family:"Lilita One";font-size:20px;padding:6px 14px;border-radius:12px;position:relative;z-index:1}
+#card .txt{font-size:clamp(23px,6.4vw,31px);line-height:1.25;font-weight:500;margin:auto 0;padding:22px 0;position:relative;z-index:1}
 #card .txt b{font-weight:700;background:var(--sun);padding:0 6px;border-radius:6px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
-#card .hint{font-size:14px;color:var(--mute);display:flex;justify-content:space-between;gap:10px}
+#card .hint{font-size:14px;color:var(--mute);display:flex;justify-content:space-between;align-items:center;gap:10px;position:relative;z-index:1}
 #card .blob{position:absolute;right:-60px;bottom:-60px;width:200px;height:200px;border-radius:50%;opacity:.12}
+#card .timer{background:var(--ink);color:var(--paper);border-radius:12px;min-height:44px;padding:0 14px;font-weight:700;font-size:15px}
+#card .choose{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:auto;position:relative;z-index:1}
+#card .choose button{min-height:110px;border-radius:22px;color:#fff;font-family:"Lilita One";font-size:30px;box-shadow:0 5px 0 rgba(0,0,0,.22)}
 #card.pop{animation:pop .28s cubic-bezier(.2,1.4,.4,1)}
 @keyframes pop{from{transform:scale(.92) rotate(-1.5deg);opacity:.4}to{transform:none;opacity:1}}
 @media(prefers-reduced-motion:reduce){#card.pop{animation:none}.btn{transition:none}}
 .ctr{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px}
 .ctr .btn.lite{width:64px;padding:0}
+
+/* imposteur */
+#impo{color:var(--paper)}
+#ibox{flex:1;display:flex;align-items:center;justify-content:center;padding:10px 0}
+.ipanel{width:100%;background:var(--paper);color:var(--ink);border-radius:30px;padding:28px 22px;text-align:center;box-shadow:0 10px 0 rgba(0,0,0,.22);display:grid;gap:14px}
+.ipanel h2{font-size:clamp(34px,10vw,48px)}
+.ipanel .big{font-family:"Lilita One";font-size:clamp(40px,12vw,64px);color:var(--red);line-height:1.05;word-break:break-word}
+.ipanel p{margin:0;font-size:17px}
+.clock{font-family:"Lilita One";font-size:72px;line-height:1}
+
+/* listes : cartes perso, cocktails */
+.panel{background:var(--paper);border-radius:22px;padding:16px;box-shadow:0 4px 0 rgba(0,0,0,.2);display:grid;gap:10px}
+.panel textarea{width:100%;min-height:96px;border:2px solid #e6d8cc;border-radius:14px;padding:12px;font:inherit;font-size:16px;resize:vertical;background:#fff;color:var(--ink)}
+.panel .seg{background:#efe4da}
+.panel .seg button{color:var(--ink)}
+.panel .seg button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.tip{font-size:14px;color:var(--mute);margin:0}
+#clist,#cocklist{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:8px}
+#clist li{background:var(--paper);border-radius:16px;padding:10px 8px 10px 14px;display:flex;gap:10px;align-items:center}
+#clist li span{flex:1}
+#clist li em{font-style:normal;font-size:12px;font-weight:700;color:#fff;border-radius:8px;padding:2px 8px;flex:none}
+#clist li button{width:40px;height:40px;border-radius:12px;color:var(--mute);font-size:20px;flex:none}
+#cocklist li{background:var(--paper);border-radius:18px;padding:14px 16px}
+#cocklist h3{font-size:22px;color:var(--red)}
+#cocklist p{margin:6px 0 0;font-size:15px}
+#cocklist .ing{color:var(--mute)}
 
 /* fin */
 #end{justify-content:center;text-align:center;color:var(--paper)}
@@ -118,13 +166,15 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--ink);outline-of
 .house h2{font-size:34px;color:var(--sun)}
 #adbox .btn{width:min(100%,340px)}
 
-/* porte 18+ */
+/* porte 18+ et toast */
 #gate{position:fixed;inset:0;background:rgba(29,16,16,.7);display:none;align-items:center;justify-content:center;padding:20px;z-index:9}
 #gate.on{display:flex}
 #gate .box{background:var(--paper);border-radius:26px;padding:26px 22px;max-width:400px;text-align:center}
 #gate h2{font-size:40px;color:var(--red)}
 #gate p{margin:10px 0 18px}
 #gate .btn{width:100%;margin-top:8px}
+#toast{position:fixed;left:50%;bottom:max(24px,env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:12px 18px;border-radius:14px;font-weight:700;z-index:10;display:none;max-width:90vw;text-align:center}
+#toast.on{display:block}
 </style>
 </head>
 <body>
@@ -154,10 +204,16 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--ink);outline-of
   </svg>
   <h1 class="logo">Trinque</h1>
   <p class="tag">Le jeu à boire gratuit. Pour de vrai.</p>
+  <div class="badges"><span id="bcount">1 000+ cartes</span><span>6 jeux</span><span>0 abonnement</span></div>
   <div class="foot">
     <button class="btn sun" id="go">Jouer</button>
     <button class="btn lite" id="resume" hidden>Reprendre la partie</button>
-    <button class="btn lite" id="toinstall">Installer l'appli sur mon téléphone</button>
+    <div class="row2">
+      <button class="btn ghost" id="tocustom">Mes cartes</button>
+      <button class="btn ghost" id="tococktails">Cocktails</button>
+    </div>
+    <button class="btn ghost" id="toinstall">Installer l'appli sur mon téléphone</button>
+    <button class="btn ghost" id="share1">Envoyer Trinque à mes potes</button>
     <p class="small">Réservé aux 18 ans et plus. L'abus d'alcool est dangereux pour la santé : buvez de l'eau entre deux tours, et ça marche aussi avec un soft.</p>
   </div>
 </section>
@@ -170,16 +226,35 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--ink);outline-of
   </form>
   <ul id="plist"></ul>
   <p class="empty" id="pempty">Ajoute au moins 2 joueurs. Les prénoms restent sur ce téléphone pour la prochaine fois.</p>
-  <div class="foot"><button class="btn sun" id="tomodes" disabled>Suivant</button></div>
+  <div class="foot"><button class="btn sun" id="togames" disabled>Choisir le jeu</button></div>
+</section>
+
+<section id="games" class="scr">
+  <div class="top"><button class="ic" data-go="players" aria-label="Retour"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><h2>À quoi on joue ?</h2></div>
+  <div id="glist"></div>
 </section>
 
 <section id="modes" class="scr">
-  <div class="top"><button class="ic" data-go="players" aria-label="Retour"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><h2>Modes</h2></div>
-  <div id="mlist"></div>
-  <p class="lbl">Intensité</p>
-  <div class="seg" id="intens"><button data-v="1">Tranquille</button><button data-v="2">Normal</button><button data-v="3">Fort</button></div>
-  <p class="lbl">Durée</p>
-  <div class="seg four" id="len"><button data-v="30">30</button><button data-v="60">60</button><button data-v="100">100</button><button data-v="0">∞</button></div>
+  <div class="top"><button class="ic" data-go="games" aria-label="Retour"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><h2 id="mtitle">Niveaux</h2></div>
+  <div id="levels">
+    <div id="mlist"></div>
+    <p class="cnt" id="mcount"></p>
+    <p class="lbl">Intensité des gorgées</p>
+    <div class="seg" id="intens"><button data-v="1">Tranquille</button><button data-v="2">Normal</button><button data-v="3">Fort</button></div>
+    <p class="lbl">Durée</p>
+    <div class="seg four" id="len"><button data-v="30">30</button><button data-v="60">60</button><button data-v="100">100</button><button data-v="0">∞</button></div>
+  </div>
+  <div id="iset" hidden>
+    <p class="lead">Chacun reçoit un mot en secret. Les imposteurs en ont un autre, très proche. Parlez, débattez, votez : démasquez-les.</p>
+    <p class="lbl">Imposteurs</p>
+    <div class="seg" id="inb"><button data-v="1">1</button><button data-v="2">2</button><button data-v="3">3</button></div>
+    <p class="lbl">Temps de débat</p>
+    <div class="seg" id="itime"><button data-v="120">2 min</button><button data-v="180">3 min</button><button data-v="300">5 min</button></div>
+    <p class="lbl">Niveau des mots</p>
+    <div class="seg two" id="ispicy"><button data-v="0">Tout public</button><button data-v="1">Avec mots coquins</button></div>
+  </div>
+  <p class="lbl">Son et vibrations</p>
+  <div class="seg two" id="snd"><button data-v="1">Activés</button><button data-v="0">Coupés</button></div>
   <div class="foot"><button class="btn sun" id="start">C'est parti</button></div>
 </section>
 
@@ -190,26 +265,50 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--ink);outline-of
     <button class="ic" id="skip" aria-label="Passer la carte"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l7 7-7 7M13 5l7 7-7 7"/></svg></button>
   </div>
   <div id="rules"></div>
-  <div id="stage"><button id="card" aria-live="polite"></button></div>
+  <div id="stage"><div id="card" role="button" tabindex="0" aria-live="polite"></div></div>
   <div class="ctr">
     <button class="btn lite" id="back" aria-label="Carte précédente"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg></button>
     <button class="btn" id="next">Carte suivante</button>
   </div>
 </section>
 
+<section id="impo" class="scr">
+  <div class="top"><button class="ic" id="iquit" aria-label="Quitter"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button><h2>Imposteur</h2></div>
+  <div id="ibox"></div>
+</section>
+
+<section id="custom" class="scr">
+  <div class="top"><button class="ic" data-go="home" aria-label="Retour"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><h2>Mes cartes</h2></div>
+  <p class="lead">Tes propres gages, vos private jokes : ils se mélangent aux cartes du jeu (Trinque et Action ou vérité).</p>
+  <form class="panel" id="cform">
+    <div class="seg four" id="ctype"><button type="button" data-v="action">Action</button><button type="button" data-v="verite">Vérité</button><button type="button" data-v="tous">Tous</button><button type="button" data-v="regle">Règle</button></div>
+    <textarea id="ctext" maxlength="220" placeholder="Ex. : @ doit imiter Michel au bureau, ou boire 2 gorgées." aria-label="Texte de la carte"></textarea>
+    <p class="tip">Écris @ pour un joueur tiré au hasard (et @ encore pour un deuxième joueur). Sans @, la carte vise un joueur au hasard.</p>
+    <button class="btn" type="submit">Ajouter la carte</button>
+  </form>
+  <ul id="clist"></ul>
+</section>
+
+<section id="cocktails" class="scr">
+  <div class="top"><button class="ic" data-go="home" aria-label="Retour"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><h2>Cocktails</h2></div>
+  <p class="lead">Des recettes simples pour la soirée, dont deux sans alcool pour ceux qui conduisent.</p>
+  <ul id="cocklist"></ul>
+</section>
+
 <section id="end" class="scr">
   <h2>Partie finie</h2>
-  <p>Qui a le plus trinqué ce soir ?</p>
+  <p>Qui a été le plus visé ce soir ?</p>
   <div id="stats"></div>
   <div class="foot">
     <button class="btn sun" id="again">Rejouer</button>
-    <button class="btn lite" data-go="modes">Changer de modes</button>
+    <button class="btn lite" data-go="games">Changer de jeu</button>
+    <button class="btn ghost" id="share2">Envoyer Trinque à mes potes</button>
   </div>
 </section>
 
 <section id="install" class="scr">
   <div class="top"><button class="ic" data-go="home" aria-label="Retour"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><h2>Installer Trinque</h2></div>
-  <p style="margin:0 0 14px">Gratuit, 10 secondes, sans App Store. Trinque s'ajoute à ton écran d'accueil comme une vraie appli, en plein écran.</p>
+  <p class="lead">Gratuit, 10 secondes, sans App Store. Trinque s'ajoute à ton écran d'accueil comme une vraie appli, en plein écran, et marche même sans réseau.</p>
   <button class="btn sun" id="oneclick" hidden style="margin-bottom:16px">Installer maintenant</button>
   <div class="tabs" id="ostabs"><button data-os="ios">iPhone</button><button data-os="and">Android</button></div>
   <ol class="steps" id="st-ios">
@@ -224,7 +323,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--ink);outline-of
     <li><b>Choisis « Installer l'appli »</b><span>Ou « Ajouter à l'écran d'accueil » selon ton téléphone.</span></li>
     <li><b>Confirme</b><span>Trinque s'installe et se lance comme une appli.</span></li>
   </ol>
-  <p class="note" id="instnote">Déjà installée ? Lance Trinque depuis ton écran d'accueil : tes joueurs et ta partie en cours sont gardés.</p>
+  <p class="note">Déjà installée ? Lance Trinque depuis ton écran d'accueil : tes joueurs, tes cartes et ta partie en cours sont gardés.</p>
 </section>
 
 <div id="adbox" role="dialog" aria-modal="true" aria-label="Pause">
@@ -241,23 +340,50 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--ink);outline-of
     <button class="btn lite" id="gno">Non</button>
   </div>
 </div>
+<div id="toast" role="status"></div>
 
-<script src="cards.js"></script>
+<script src="cards/00-modes.js"></script>
+<script src="cards/05-base.js"></script>
+<script src="cards/10-apero.js"></script>
+<script src="cards/20-soiree.js"></script>
+<script src="cards/30-chaos.js"></script>
+<script src="cards/40-confess.js"></script>
+<script src="cards/50-couple.js"></script>
+<script src="cards/60-hot.js"></script>
+<script src="cards/70-hard.js"></script>
+<script src="cards/80-extras.js"></script>
 <script>
 {
-// ===== Réglages pub =====
-// every : une pause pub toutes les N cartes (0 = jamais). wait : secondes avant de pouvoir continuer.
+// ===== Réglages =====
+// Pub : first = première pause après N cartes, every = puis toutes les N cartes (0 = jamais), wait = secondes avant « Continuer ».
 // client / slot : identifiants Google AdSense (ca-pub-… et numéro de bloc). Vides = pause « maison » sans pub.
-const ADS = { every: 10, wait: 5, client: '', slot: '' };
+const ADS = { first: 15, every: 12, wait: 4, client: '', slot: '' };
+const SITE = 'https://copo2.github.io/trinque/';
 
 const $ = id => document.getElementById(id);
 const KIND = {
-  action:['Action','#ff4430'], defi:['Défi','#e0218a'], vote:['Vote','#2f6bff'], jamais:["Je n'ai jamais",'#ff8a00'],
+  action:['Action','#ff4430'], defi:['Défi','#e0218a'], vote:['Qui pourrait ?','#2f6bff'], jamais:["Je n'ai jamais",'#ff8a00'],
   pref:['Tu préfères','#0a8fb8'], regle:['Nouvelle règle','#00a39a'], fin:['Fin de règle','#00a39a'],
-  jeu:['Mini-jeu','#7a3cff'], verite:['Vérité','#d6336c'], duel:['Duel','#1d1010'], tous:['Tout le monde','#f2a900']
+  jeu:['Mini-jeu','#7a3cff'], verite:['Vérité','#d6336c'], duel:['Duel','#1d1010'], tous:['Tout le monde','#f2a900'], tour:['À toi','#1d1010']
 };
-const MCOL = {apero:'#ffb000',soiree:'#ff4430',chaos:'#7a3cff',confess:'#d6336c',hot:'#e0218a',hard:'#1d1010'};
+const MCOL = {apero:'#ffb000',soiree:'#ff4430',chaos:'#7a3cff',confess:'#d6336c',couple:'#ff6f91',hot:'#e0218a',hard:'#1d1010'};
 const ADULT = ['hot','hard'];
+const ICON = {
+  mix:'<svg viewBox="0 0 48 48"><rect x="6" y="10" width="22" height="30" rx="4" fill="#fff" opacity=".55" transform="rotate(-12 17 25)"/><rect x="18" y="8" width="22" height="30" rx="4" fill="#fff" transform="rotate(10 29 23)"/></svg>',
+  aov:'<svg viewBox="0 0 48 48"><path d="M24 4a20 20 0 0 0 0 40z" fill="#fff"/><path d="M24 4a20 20 0 0 1 0 40z" fill="#fff" opacity=".5"/></svg>',
+  jamais:'<svg viewBox="0 0 48 48"><path d="M14 40V20a4 4 0 0 1 8 0V8a4 4 0 0 1 8 0v12a4 4 0 0 1 8 0v8c0 7-5 12-12 12z" fill="#fff"/></svg>',
+  vote:'<svg viewBox="0 0 48 48"><circle cx="24" cy="16" r="9" fill="#fff"/><path d="M8 42c2-10 9-15 16-15s14 5 16 15z" fill="#fff" opacity=".6"/></svg>',
+  pref:'<svg viewBox="0 0 48 48"><path d="M24 44V26L10 10M24 26l14-16" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  impo:'<svg viewBox="0 0 48 48"><path d="M4 18c6-6 14-6 20 0 6-6 14-6 20 0-2 12-8 16-14 14l-6-4-6 4C12 34 6 30 4 18z" fill="#fff"/><circle cx="15" cy="21" r="3" fill="#7a3cff"/><circle cx="33" cy="21" r="3" fill="#7a3cff"/></svg>'
+};
+const GAMES = [
+  {id:'mix', name:'Trinque', desc:'Le grand mélange : défis, votes, règles qui durent, duels, mini-jeux.', col:'#1d1010', wide:true},
+  {id:'aov', name:'Action ou vérité', desc:'Chacun son tour, tu choisis.', col:'#d6336c'},
+  {id:'jamais', name:"Je n'ai jamais", desc:'Ceux qui l\'ont fait boivent.', col:'#ff8a00'},
+  {id:'vote', name:'Qui pourrait ?', desc:'À 3, tout le monde pointe.', col:'#2f6bff'},
+  {id:'pref', name:'Tu préfères', desc:'La minorité boit.', col:'#0a8fb8'},
+  {id:'impo', name:'Imposteur', desc:'Un mot secret, un menteur parmi vous.', col:'#7a3cff', wide:true}
+];
 
 const store = {
   get(k,d){try{const v=localStorage.getItem('trinque.'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},
@@ -265,130 +391,335 @@ const store = {
 };
 
 let S = {
-  screen:'home', players:store.get('players',[]), modes:store.get('modes',['apero','soiree']),
-  intens:store.get('intens',2), len:store.get('len',60), adult:store.get('adult',false),
-  deck:[], pos:0, shown:[], rules:[], hits:{}, cur:null
+  screen:'home', game:'mix', players:store.get('players',[]), modes:store.get('modes',['apero','soiree']),
+  intens:store.get('intens',2), len:store.get('len',60), adult:store.get('adult',false), sound:store.get('sound',true),
+  inb:store.get('inb',1), itime:store.get('itime',180), ispicy:store.get('ispicy',0),
+  deck:[], pos:0, shown:[], rules:[], hits:{}, cur:null, turn:0, sinceAd:0, I:null
 };
+let custom = store.get('custom',[]);
+let seen = new Set(store.get('seen',[]));
 
 const esc = s => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const shuffle = a => {for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
-const save = () => {store.set('players',S.players);store.set('modes',S.modes);store.set('intens',S.intens);store.set('len',S.len);store.set('adult',S.adult);store.set('game',S.screen==='game'?S:null)};
+const save = () => {
+  for(const k of ['players','modes','intens','len','adult','sound','inb','itime','ispicy']) store.set(k,S[k]);
+  store.set('game',S.screen==='game'?S:null);
+};
+function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),2200)}
 
 function show(id){
   S.screen=id;
   document.querySelectorAll('.scr').forEach(s=>s.classList.toggle('on',s.id===id));
   if(id==='players') drawPlayers();
+  if(id==='games') drawGames();
   if(id==='modes') drawModes();
+  if(id==='custom') drawCustom();
+  if(id==='cocktails') drawCocktails();
   if(id==='home') $('resume').hidden=!(store.get('game',null)||{}).deck;
   window.scrollTo(0,0); save();
 }
 document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>show(b.dataset.go));
 
+/* son et vibrations */
+let actx=null;
+function ping(freqs=[1900,2500],dur=.35){
+  if(!S.sound) return;
+  try{
+    actx=actx||new (window.AudioContext||window.webkitAudioContext)();
+    const t=actx.currentTime;
+    freqs.forEach((f,i)=>{const o=actx.createOscillator(),g=actx.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(.0001,t+i*.04);g.gain.exponentialRampToValueAtTime(.18,t+i*.04+.01);g.gain.exponentialRampToValueAtTime(.0001,t+i*.04+dur);o.connect(g).connect(actx.destination);o.start(t+i*.04);o.stop(t+i*.04+dur+.05)});
+  }catch(e){}
+  try{navigator.vibrate&&navigator.vibrate(12)}catch(e){}
+}
+
 /* joueurs */
 function drawPlayers(){
   $('plist').innerHTML=S.players.map((p,i)=>`<li>${esc(p)}<button data-i="${i}" aria-label="Retirer ${esc(p)}">×</button></li>`).join('');
   $('pempty').hidden=S.players.length>=2;
-  $('tomodes').disabled=S.players.length<2;
+  $('togames').disabled=S.players.length<2;
 }
 $('addf').onsubmit=e=>{
   e.preventDefault();
   const v=$('pname').value.trim().replace(/\s+/g,' ');
-  if(v && !S.players.some(p=>p.toLowerCase()===v.toLowerCase()) && S.players.length<20){S.players.push(v)}
+  if(v && !S.players.some(p=>p.toLowerCase()===v.toLowerCase()) && S.players.length<20) S.players.push(v);
   $('pname').value=''; $('pname').focus(); drawPlayers(); save();
 };
 $('plist').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.players.splice(+b.dataset.i,1);drawPlayers();save()};
-$('tomodes').onclick=()=>show('modes');
+$('togames').onclick=()=>show('games');
 
-/* modes */
-function drawModes(){
-  $('mlist').innerHTML=MODES.map(m=>`<button class="mode" data-m="${m.id}" aria-pressed="${S.modes.includes(m.id)}"><span class="sw" style="background:${MCOL[m.id]}">${m.name[0]}</span><span><b>${m.name}${ADULT.includes(m.id)?' · 18+':''}</b><span>${m.desc}</span></span><span class="ck"></span></button>`).join('');
-  document.querySelectorAll('#intens button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.v===S.intens));
-  document.querySelectorAll('#len button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.v===S.len));
-  $('start').disabled=!S.modes.length;
+/* choix du jeu */
+function drawGames(){
+  $('glist').innerHTML=GAMES.map(g=>g.wide
+    ?`<button class="gt wide" data-g="${g.id}" style="background:${g.col}">${ICON[g.id]}<div><h3>${g.name}</h3><span>${g.desc}</span></div></button>`
+    :`<button class="gt" data-g="${g.id}" style="background:${g.col}">${ICON[g.id]}<h3>${g.name}</h3><span>${g.desc}</span></button>`).join('');
 }
-$('mlist').onclick=e=>{
-  const b=e.target.closest('.mode');if(!b)return;const m=b.dataset.m;
-  S.modes=S.modes.includes(m)?S.modes.filter(x=>x!==m):[...S.modes,m];drawModes();save();
-};
-$('intens').onclick=e=>{const b=e.target.closest('button');if(b){S.intens=+b.dataset.v;drawModes();save()}};
-$('len').onclick=e=>{const b=e.target.closest('button');if(b){S.len=+b.dataset.v;drawModes();save()}};
+$('glist').onclick=e=>{const b=e.target.closest('.gt');if(!b)return;S.game=b.dataset.g;show('modes')};
 
-/* deck */
+/* réglages */
+function poolSize(){
+  let n=0;
+  for(const m of S.modes){const d=DECK[m]||{};
+    if(S.game==='mix') n+=(d.vote||[]).length+(d.jamais||[]).length+(d.pref||[]).length+(d.cards||[]).length;
+    if(S.game==='aov') n+=(d.cards||[]).filter(c=>['action','defi','verite'].includes(c.t)).length;
+    if(S.game==='jamais') n+=(d.jamais||[]).length;
+    if(S.game==='vote') n+=(d.vote||[]).length;
+    if(S.game==='pref') n+=(d.pref||[]).length;
+  }
+  if(S.game==='mix'||S.game==='aov') n+=custom.length;
+  return n;
+}
+function drawModes(){
+  const g=GAMES.find(x=>x.id===S.game)||GAMES[0], imp=S.game==='impo';
+  $('mtitle').textContent=g.name;
+  $('levels').hidden=imp; $('iset').hidden=!imp;
+  const avail=MODES.filter(m=>S.game!=='vote'||(DECK[m.id]?.vote||[]).length);
+  $('mlist').innerHTML=avail.map(m=>`<button class="mode" data-m="${m.id}" aria-pressed="${S.modes.includes(m.id)}"><span class="sw" style="background:${MCOL[m.id]}">${m.name[0]}</span><span><b>${m.name}${ADULT.includes(m.id)?' · 18+':''}</b><span>${m.desc}</span></span><span class="ck"></span></button>`).join('');
+  const n=poolSize();
+  $('mcount').textContent=imp?'':`${n} carte${n>1?'s':''} dans ta sélection`;
+  for(const [id,key] of [['intens','intens'],['len','len'],['inb','inb'],['itime','itime'],['ispicy','ispicy']])
+    document.querySelectorAll(`#${id} button`).forEach(b=>b.setAttribute('aria-pressed',+b.dataset.v===S[key]));
+  document.querySelectorAll('#snd button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.v===(S.sound?1:0)));
+  $('start').disabled=!imp && !n;
+}
+$('mlist').onclick=e=>{const b=e.target.closest('.mode');if(!b)return;const m=b.dataset.m;S.modes=S.modes.includes(m)?S.modes.filter(x=>x!==m):[...S.modes,m];drawModes();save()};
+for(const [id,key] of [['intens','intens'],['len','len'],['inb','inb'],['itime','itime'],['ispicy','ispicy']])
+  $(id).onclick=e=>{const b=e.target.closest('button');if(b){S[key]=+b.dataset.v;drawModes();save()}};
+$('snd').onclick=e=>{const b=e.target.closest('button');if(b){S.sound=b.dataset.v==='1';drawModes();save();ping()}};
+
+/* construction des paquets */
 const needs = x => (x.match(/\{p(\d)\}/g)||[]).reduce((n,t)=>Math.max(n,+t[2]),0);
-function build(){
-  const n=S.players.length, out=[];
+const key = c => c.t+'|'+c.x;
+function customCards(types){
+  return custom.filter(c=>!types||types.includes(c.t)).map(c=>{
+    let i=0, x=c.x.replace(/@/g,()=>`{p${Math.min(3,++i)}}`);
+    if(!/\{p\d\}/.test(x) && c.t!=='tous' && c.t!=='regle') x='{p1}, '+x.charAt(0).toLowerCase()+x.slice(1);
+    return {t:c.t,x,r:c.t==='regle'?'Ta règle perso est terminée.':undefined,mine:1};
+  });
+}
+function rawPool(){
+  const out=[];
   for(const m of S.modes){
     const d=DECK[m]; if(!d) continue;
-    (d.vote||[]).forEach(q=>out.push({t:'vote',x:`Qui est le plus susceptible de ${q} ? À 3, tout le monde pointe quelqu'un. Le plus désigné boit {g2}.`}));
-    (d.jamais||[]).forEach(q=>out.push({t:'jamais',x:`Je n'ai jamais ${q}. Ceux qui l'ont fait boivent {g${m==='hard'||m==='hot'?2:1}}.`}));
-    (d.pref||[]).forEach(([a,b])=>out.push({t:'pref',x:`Tu préfères ${a}, ou ${b} ? À 3, tout le monde répond en même temps. La minorité boit {g1}.`}));
-    (d.cards||[]).forEach(c=>out.push({...c}));
+    const gj=['hard','hot','couple'].includes(m)?2:1;
+    if(S.game==='mix'||S.game==='vote') (d.vote||[]).forEach(q=>out.push({t:'vote',x:`Qui est le plus susceptible de ${q} ? À 3, tout le monde pointe quelqu'un. Le plus désigné boit {g2}.`}));
+    if(S.game==='mix'||S.game==='jamais') (d.jamais||[]).forEach(q=>out.push({t:'jamais',x:`Je n'ai jamais ${q}. Ceux qui l'ont fait boivent {g${gj}}.`}));
+    if(S.game==='mix'||S.game==='pref') (d.pref||[]).forEach(([a,b])=>out.push({t:'pref',x:`Tu préfères ${a}, ou ${b} ? À 3, tout le monde répond en même temps. La minorité boit {g1}.`}));
+    if(S.game==='mix') (d.cards||[]).forEach(c=>out.push({...c}));
+    if(S.game==='aov') (d.cards||[]).filter(c=>['action','defi','verite'].includes(c.t)).forEach(c=>out.push({...c}));
   }
-  let deck=shuffle(out.filter(c=>needs(c.x)<=n && needs(c.r||'')<=n));
-  // évite deux cartes du même type à la suite
+  if(S.game==='mix') out.push(...customCards());
+  if(S.game==='aov') out.push(...customCards(['action','verite']));
+  return out.filter(c=>needs(c.x)<=S.players.length && needs(c.r||'')<=S.players.length);
+}
+function order(list){
+  // cartes jamais vues d'abord, puis les autres
+  const mine=shuffle(list.filter(c=>c.mine));
+  const fresh=shuffle(list.filter(c=>!c.mine&&!seen.has(key(c)))), old=shuffle(list.filter(c=>!c.mine&&seen.has(key(c))));
+  if(!fresh.length && old.length){seen=new Set();store.set('seen',[])}
+  const deck=fresh.concat(old);
+  // les cartes perso sortent toujours, réparties dans les 30 premières cartes
+  const span=Math.min(deck.length,Math.max(30,mine.length*3));
+  mine.forEach(c=>deck.splice(Math.random()*(span+1)|0,0,c));
   for(let i=1;i<deck.length;i++){
-    if(deck[i].t===deck[i-1].t){const j=deck.findIndex((c,k)=>k>i&&c.t!==deck[i-1].t);if(j>0)[deck[i],deck[j]]=[deck[j],deck[i]]}
+    if(deck[i].t===deck[i-1].t){const j=deck.findIndex((c,k)=>k>i&&k<i+12&&c.t!==deck[i-1].t);if(j>0)[deck[i],deck[j]]=[deck[j],deck[i]]}
   }
-  if(S.len) deck=deck.slice(0,S.len);
   return deck;
+}
+function build(){
+  const pool=rawPool();
+  if(S.game==='aov'){
+    S.aov={a:order(pool.filter(c=>c.t!=='verite')),v:order(pool.filter(c=>c.t==='verite')),ia:0,iv:0};
+    return [];
+  }
+  const d=order(pool);
+  return S.len?d.slice(0,S.len):d;
+}
+function markSeen(c){
+  if(!c||c.mine||c.t==='fin'||c.t==='tour') return;
+  seen.add(key(c)); let a=[...seen]; if(a.length>5000) a=a.slice(-4000); store.set('seen',a);
 }
 
 function gor(n){
-  const v = S.intens===1?Math.max(1,n-1):S.intens===3?Math.min(6,n+1):n;
+  const v=S.intens===1?Math.max(1,n-1):S.intens===3?Math.min(6,n+1):n;
   return `${v} gorgée${v>1?'s':''}`;
 }
-function pickPlayers(k){
-  // le joueur principal est celui qui a été le moins ciblé
+function pickPlayers(k,first){
   const ps=shuffle([...S.players]).sort((a,b)=>(S.hits[a]||0)-(S.hits[b]||0));
-  const p1=ps[0], rest=shuffle(ps.slice(1));
-  const sel=[p1,...rest].slice(0,k);
+  const p1=first||ps[0], rest=shuffle(ps.filter(p=>p!==p1));
   if(p1) S.hits[p1]=(S.hits[p1]||0)+1;
-  return sel;
+  return [p1,...rest].slice(0,Math.max(k,1));
 }
 function fill(x,ps){
   return esc(x).replace(/\{p(\d)\}/g,(_,i)=>`<b>${esc(ps[i-1]||'?')}</b>`).replace(/\{g(\d)\}/g,(_,n)=>gor(+n));
 }
+function make(c,first){
+  const ps=pickPlayers(Math.max(needs(c.x),needs(c.r||'')),first);
+  const card={t:c.t,h:fill(c.x,ps),raw:c};
+  if(c.t==='regle') S.rules.push({txt:card.h,end:fill(c.r||'La règle est terminée.',ps),left:7+(Math.random()*7|0)});
+  if(S.game==='jamais'||S.game==='vote'||S.game==='pref') card.by=S.players[S.turn%S.players.length];
+  return card;
+}
 
 function draw(){
-  // une règle arrive à échéance ?
   const done=S.rules.findIndex(r=>r.left<=0);
   if(done>=0){const r=S.rules.splice(done,1)[0];return {t:'fin',h:r.end}}
+  if(S.game==='aov'){
+    if(S.len && S.pos>=S.len) return null;
+    S.pos++; return {t:'tour',who:S.players[S.turn%S.players.length]};
+  }
   if(S.pos>=S.deck.length) return null;
   const c=S.deck[S.pos++];
   if(c.t==='regle' && S.rules.length>=2){S.deck.push(c);return draw()}
-  const ps=pickPlayers(Math.max(needs(c.x),needs(c.r||'')));
-  const card={t:c.t,h:fill(c.x,ps)};
-  if(c.t==='regle') S.rules.push({id:Date.now(),txt:card.h,end:fill(c.r||'La règle est terminée.',ps),left:7+(Math.random()*7|0)});
-  return card;
+  return make(c);
 }
 
 function render(){
   const c=S.cur, k=KIND[c.t]||KIND.action, el=$('card');
-  el.innerHTML=`<span class="kind" style="background:${k[1]}">${k[0]}</span><span class="txt">${c.h}</span><span class="hint"><span>Touche la carte pour continuer</span><span>${S.shown.length}</span></span><span class="blob" style="background:${k[1]}"></span>`;
+  let body;
+  if(c.t==='tour'){
+    body=`<span class="kind" style="background:${k[1]}">À toi de jouer</span><span class="txt"><b>${esc(c.who)}</b>, action ou vérité ?</span><span class="choose"><button data-c="a" style="background:#ff4430">Action</button><button data-c="v" style="background:#d6336c">Vérité</button></span>`;
+  } else {
+    const sec=(c.h.replace(/<[^>]+>/g,'').match(/(\d+) secondes/)||[])[1];
+    const by=c.by?`Lu par ${esc(c.by)}`:'Touche la carte pour continuer';
+    body=`<span class="kind" style="background:${k[1]}">${k[0]}</span><span class="txt">${c.h}</span><span class="hint"><span>${by}</span>${sec?`<button class="timer" data-s="${sec}">Chrono ${sec} s</button>`:`<span>${S.shown.length}</span>`}</span>`;
+  }
+  el.innerHTML=body+`<span class="blob" style="background:${k[1]}"></span>`;
   el.classList.remove('pop'); void el.offsetWidth; el.classList.add('pop');
-  $('count').textContent=S.len?`Carte ${Math.min(S.pos,S.deck.length)} / ${S.deck.length}`:`Carte ${S.shown.length}`;
+  const total=S.game==='aov'?(S.len||0):S.deck.length;
+  $('count').textContent=S.len?`Carte ${Math.min(S.shown.length,total)} / ${total}`:`Carte ${S.shown.length}`;
   $('rules').innerHTML=S.rules.map(r=>`<span>${r.txt.replace(/<[^>]+>/g,'')}</span>`).join('');
   $('back').disabled=S.shown.length<2;
+  $('next').hidden=c.t==='tour'; $('skip').hidden=false;
 }
 
+let tmr=null;
+function startTimer(btn){
+  clearInterval(tmr); let t=+btn.dataset.s;
+  btn.textContent=`${t} s`; ping([1200],.15);
+  tmr=setInterval(()=>{t--; if(!document.body.contains(btn)){clearInterval(tmr);return}
+    if(t<=0){clearInterval(tmr);btn.textContent='Temps écoulé !';ping([880,660,880],.5);try{navigator.vibrate&&navigator.vibrate([200,80,200])}catch(e){}}
+    else btn.textContent=`${t} s`},1000);
+}
+
+function snapshot(){return JSON.stringify({pos:S.pos,rules:S.rules,hits:S.hits,cur:S.cur,turn:S.turn,aov:S.aov?{ia:S.aov.ia,iv:S.aov.iv}:null})}
 function next(){
-  S.shown.push(JSON.stringify({pos:S.pos,rules:S.rules,hits:S.hits,cur:S.cur}));
+  if(S.cur&&S.cur.t==='tour') return;
+  clearInterval(tmr);
+  S.shown.push(snapshot());
   S.rules.forEach(r=>r.left--);
   let c=draw();
   if(!c && !S.len){S.deck=build();S.pos=0;c=draw()}
   if(!c) return finish();
-  S.cur=c; render(); save();
-  S.sinceAd=(S.sinceAd||0)+1;
-  if(ADS.every && S.sinceAd>=ADS.every){S.sinceAd=0;showAd()}
+  if(S.game==='jamais'||S.game==='vote'||S.game==='pref') S.turn++;
+  S.cur=c; markSeen(c.raw); render(); save(); ping();
+  adTick(1);
 }
+function chooseAov(which){
+  const A=S.aov, who=S.cur.who; let c;
+  if(which==='a'){c=A.a[A.ia++%Math.max(1,A.a.length)]} else {c=A.v[A.iv++%Math.max(1,A.v.length)]}
+  if(!c){toast('Pas de carte de ce type dans tes niveaux.');return}
+  S.turn++;
+  const card=make(c,who); card.t=c.t; S.cur=card; markSeen(c); render(); save(); ping();
+}
+function back(){
+  if(S.shown.length<2) return;
+  clearInterval(tmr);
+  const p=JSON.parse(S.shown.pop());
+  S.pos=p.pos;S.rules=p.rules;S.hits=p.hits;S.cur=p.cur;S.turn=p.turn||0;
+  if(p.aov&&S.aov){S.aov.ia=p.aov.ia;S.aov.iv=p.aov.iv}
+  render(); save();
+}
+function needGate(){return S.game!=='impo' ? S.modes.some(m=>ADULT.includes(m)) : S.ispicy===1}
+function begin(){
+  if(needGate() && !S.adult){$('gate').classList.add('on');$('gyes').focus();return}
+  if(S.game==='impo') return impoStart();
+  S.deck=build(); S.pos=0; S.rules=[]; S.hits={}; S.cur=null; S.turn=0; S.sinceAd=ADS.every-ADS.first;
+  if(S.game==='aov' ? !(S.aov.a.length||S.aov.v.length) : !S.deck.length){toast('Aucune carte avec ces niveaux.');return}
+  S.shown=[]; show('game'); next(); S.shown=[snapshot()]; $('back').disabled=true;
+}
+function finish(){
+  const rows=Object.entries(S.hits).sort((a,b)=>b[1]-a[1]);
+  $('stats').innerHTML=rows.map(([p,n],i)=>`<div><span>${i===0?'Le plus visé':'#'+(i+1)}</span><i>${esc(p)}</i><em>${n} carte${n>1?'s':''}</em></div>`).join('');
+  store.set('game',null); show('end');
+}
+
+/* imposteur */
+function impoStart(){
+  const n=S.players.length;
+  if(n<3){toast('Il faut au moins 3 joueurs pour Imposteur.');return}
+  const pool=WORDS.filter((w,i)=>S.ispicy||i<WORDS.length-8);
+  const w=pool[Math.random()*pool.length|0], swap=Math.random()<.5;
+  const nb=Math.min(S.inb,Math.max(1,Math.floor((n-1)/2)));
+  const imp=shuffle([...S.players]).slice(0,nb);
+  S.I={civ:swap?w[1]:w[0],imp:swap?w[0]:w[1],imps:imp,order:shuffle([...S.players]),i:0,phase:'pass',left:S.itime};
+  show('impo'); impoDraw();
+}
+let itmr=null;
+function impoDraw(){
+  const I=S.I, box=$('ibox'); if(!I) return;
+  clearInterval(itmr);
+  if(I.phase==='pass'){
+    box.innerHTML=`<div class="ipanel"><p>Passe le téléphone à</p><h2>${esc(I.order[I.i])}</h2><p>Les autres, ne regardez pas l'écran.</p><button class="btn sun" id="ireveal">Voir mon mot</button></div>`;
+    $('ireveal').onclick=()=>{I.phase='word';impoDraw()};
+  } else if(I.phase==='word'){
+    const p=I.order[I.i], word=I.imps.includes(p)?I.imp:I.civ;
+    box.innerHTML=`<div class="ipanel"><p>${esc(p)}, ton mot est</p><div class="big">${esc(word)}</div><p>Retiens-le, et ne dis rien.</p><button class="btn" id="ihide">J'ai retenu, cacher</button></div>`;
+    $('ihide').onclick=()=>{I.i++; I.phase=I.i>=I.order.length?'talk':'pass'; impoDraw(); save()};
+  } else if(I.phase==='talk'){
+    const first=I.order[Math.random()*I.order.length|0];
+    box.innerHTML=`<div class="ipanel"><p>Chacun dit un mot pour décrire le sien, sans le donner. <b>${esc(first)}</b> commence, puis on débat.</p><div class="clock" id="iclock"></div><p>Quand le temps est fini, votez tous en même temps pour l'imposteur.</p><button class="btn sun" id="ivote">Révéler l'imposteur</button></div>`;
+    const tick=()=>{const m=Math.floor(I.left/60),s=I.left%60;const e=$('iclock');if(e)e.textContent=`${m}:${String(s).padStart(2,'0')}`};
+    tick(); itmr=setInterval(()=>{I.left=Math.max(0,I.left-1);tick();if(!I.left){clearInterval(itmr);ping([880,660,880],.5)}},1000);
+    $('ivote').onclick=()=>{I.phase='reveal';impoDraw();save()};
+  } else {
+    const many=I.imps.length>1;
+    box.innerHTML=`<div class="ipanel"><p>${many?'Les imposteurs étaient':"L'imposteur était"}</p><div class="big">${I.imps.map(esc).join(' et ')}</div><p>Mot des civils : <b>${esc(I.civ)}</b> · mot de l'imposteur : <b>${esc(I.imp)}</b></p><p>Démasqué ? L'imposteur boit ${gor(3)}. Raté ? Tous les civils boivent ${gor(2)}. L'imposteur qui devine le mot des civils distribue ${gor(4)}.</p><div class="row2"><button class="btn sun" id="iagain">Nouvelle manche</button><button class="btn lite" id="imenu">Changer de jeu</button></div></div>`;
+    $('iagain').onclick=()=>{impoStart();adTick(6)};
+    $('imenu').onclick=()=>{S.I=null;show('games')};
+  }
+}
+$('iquit').onclick=()=>{clearInterval(itmr);S.I=null;show('games')};
+
+/* cartes perso */
+let ctype='action';
+function drawCustom(){
+  document.querySelectorAll('#ctype button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===ctype));
+  $('clist').innerHTML=custom.length?custom.map((c,i)=>`<li><em style="background:${KIND[c.t][1]}">${KIND[c.t][0]}</em><span>${esc(c.x)}</span><button data-i="${i}" aria-label="Supprimer">×</button></li>`).join(''):'<li><span>Aucune carte perso pour l\'instant.</span></li>';
+}
+$('ctype').onclick=e=>{const b=e.target.closest('button');if(b){ctype=b.dataset.v;drawCustom()}};
+$('cform').onsubmit=e=>{
+  e.preventDefault(); const x=$('ctext').value.trim().replace(/\s+/g,' ');
+  if(x.length<4){toast('Écris un peu plus.');return}
+  custom.unshift({t:ctype,x}); store.set('custom',custom); $('ctext').value=''; drawCustom(); toast('Carte ajoutée');
+};
+$('clist').onclick=e=>{const b=e.target.closest('button');if(!b)return;custom.splice(+b.dataset.i,1);store.set('custom',custom);drawCustom()};
+
+/* cocktails */
+function drawCocktails(){
+  $('cocklist').innerHTML=COCKTAILS.map(c=>`<li><h3>${esc(c.n)}</h3><p class="ing">${esc(c.i)}</p><p>${esc(c.s)}</p></li>`).join('');
+}
+
+/* partage */
+async function share(){
+  const data={title:'Trinque',text:'Le jeu à boire gratuit, plus de 1 000 cartes :',url:SITE};
+  try{ if(navigator.share){await navigator.share(data);return} }catch(e){ if(e&&e.name==='AbortError') return }
+  try{await navigator.clipboard.writeText(SITE);toast('Lien copié, colle-le dans le groupe !')}catch(e){toast(SITE)}
+}
+$('share1').onclick=share; $('share2').onclick=share;
 
 /* pause pub */
 const HOUSE = [
   ['Un verre d\'eau ?','Le meilleur joueur est celui qui tient jusqu\'au bout. Une gorgée d\'eau pour tout le monde.'],
   ['Installe Trinque','Ajoute-le à ton écran d\'accueil depuis le menu de ton navigateur : il s\'ouvre en plein écran, comme une appli.'],
-  ['Fais tourner','Trinque est gratuit. Envoie le lien au groupe de la prochaine soirée.']
+  ['Fais tourner','Trinque est gratuit. Envoie le lien au groupe de la prochaine soirée.'],
+  ['Tes cartes à toi','Ajoute vos private jokes dans « Mes cartes » depuis l\'accueil : elles se mélangent au jeu.']
 ];
 let adLoaded=false, houseI=0;
+function adTick(n){
+  if(!ADS.every) return;
+  S.sinceAd=(S.sinceAd||0)+n;
+  if(S.sinceAd>=ADS.every){S.sinceAd=0;showAd()}
+}
 function showAd(){
   const slot=$('adslot');
   if(ADS.client && ADS.slot){
@@ -417,44 +748,44 @@ function setOS(os){
 }
 $('ostabs').onclick=e=>{const b=e.target.closest('button');if(b)setOS(b.dataset.os)};
 setOS(/android/i.test(navigator.userAgent)?'and':'ios');
-$('toinstall').onclick=()=>show('install');
 try{ if('serviceWorker' in navigator && location.protocol==='https:') navigator.serviceWorker.register('sw.js').catch(()=>{}) }catch(e){}
-function back(){
-  if(S.shown.length<2) return;
-  const p=JSON.parse(S.shown.pop());
-  S.pos=p.pos;S.rules=p.rules;S.hits=p.hits;S.cur=p.cur;
-  render(); save();
-}
-function begin(){
-  if(S.modes.some(m=>ADULT.includes(m)) && !S.adult){$('gate').classList.add('on');$('gyes').focus();return}
-  S.deck=build(); S.pos=0; S.shown=[]; S.rules=[]; S.hits={}; S.cur=null; S.sinceAd=0;
-  show('game'); S.shown=[]; next(); S.shown=[JSON.stringify({pos:0,rules:[],hits:{},cur:null})];
-  $('back').disabled=true;
-}
-function finish(){
-  const rows=Object.entries(S.hits).sort((a,b)=>b[1]-a[1]);
-  $('stats').innerHTML=rows.map(([p,n],i)=>`<div><span>${i===0?'Champion':'#'+(i+1)}</span><i>${esc(p)}</i><em>${n} carte${n>1?'s':''}</em></div>`).join('');
-  store.set('game',null); show('end');
-}
 
-$('go').onclick=()=>show(S.players.length>=2?'modes':'players');
+/* boutons */
+$('go').onclick=()=>show(S.players.length>=2?'games':'players');
 $('resume').onclick=()=>{const g=store.get('game',null);if(g&&g.deck){Object.assign(S,g);show('game');render()}};
+$('tocustom').onclick=()=>show('custom');
+$('tococktails').onclick=()=>show('cocktails');
+$('toinstall').onclick=()=>show('install');
 $('start').onclick=begin;
 $('again').onclick=begin;
-$('card').onclick=next; $('next').onclick=next; $('skip').onclick=next; $('back').onclick=back;
-$('quit').onclick=()=>{store.set('game',null);S.screen='home';show('modes')};
+$('card').onclick=e=>{
+  const t=e.target.closest('button');
+  if(t&&t.dataset.s){e.stopPropagation();startTimer(t);return}
+  if(t&&t.dataset.c){e.stopPropagation();chooseAov(t.dataset.c);return}
+  next();
+};
+$('next').onclick=next; $('back').onclick=back;
+$('skip').onclick=()=>{ if(S.cur&&S.cur.t==='tour'){S.turn++;S.cur={t:'tour',who:S.players[S.turn%S.players.length]};render()} else next() };
+$('quit').onclick=()=>{clearInterval(tmr);store.set('game',null);show('games')};
 $('gyes').onclick=()=>{S.adult=true;save();$('gate').classList.remove('on');begin()};
-$('gno').onclick=()=>{S.modes=S.modes.filter(m=>!ADULT.includes(m));$('gate').classList.remove('on');drawModes();save()};
+$('gno').onclick=()=>{S.modes=S.modes.filter(m=>!ADULT.includes(m));S.ispicy=0;$('gate').classList.remove('on');drawModes();save()};
 addEventListener('keydown',e=>{
   if(S.screen!=='game'||$('gate').classList.contains('on')||$('adbox').classList.contains('on'))return;
-  if(e.key===' '||e.key==='ArrowRight'){e.preventDefault();next()}
+  if(e.target.closest&&e.target.closest('input,textarea'))return;
+  if(e.key===' '||e.key==='ArrowRight'||e.key==='Enter'){e.preventDefault();next()}
   if(e.key==='ArrowLeft'){e.preventDefault();back()}
 });
 
-// reprise après rechargement de version (hôte Claude) ou au lancement
+/* compteur de cartes sur l'accueil */
+{let n=custom.length;for(const m in DECK){const d=DECK[m];n+=(d.vote||[]).length+(d.jamais||[]).length+(d.pref||[]).length+(d.cards||[]).length}
+ $('bcount').textContent=`${Math.floor(n/50)*50}+ cartes`;}
+
+// reprise après rechargement (nouvelle version) ou au lancement
 function start(d){
   if(d && d.screen){Object.assign(S,d)}
-  if(S.screen==='game' && S.cur){show('game');render()} else show(S.screen==='game'?'home':S.screen||'home');
+  if(S.screen==='game' && S.cur){show('game');render()}
+  else if(S.screen==='impo' && S.I){show('impo');impoDraw()}
+  else show(['game','impo'].includes(S.screen)?'home':S.screen||'home');
 }
 window.claude?.hot?.snapshot?.(()=>S);
 window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? null);

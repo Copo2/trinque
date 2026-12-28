@@ -1,0 +1,67 @@
+// Hot — ajouts v2. Suggestif, jamais explicite. Toujours consentement + sortie « ou bois ».
+addCards('hot', {
+  vote: [
+    "être le plus bruyant au lit", "avoir déjà couché le premier soir", "avoir un fétiche bizarre", "avoir couché avec un collègue",
+    "faire un strip-tease ce soir si on lui demande", "avoir déjà eu un plan à trois", "avoir le meilleur body count de la table",
+    "avoir déjà été surpris par ses parents", "envoyer un message coquin à la mauvaise personne", "faire ça dans un avion",
+    "avoir un sex friend en ce moment", "être le plus doué de ses mains", "avoir couché avec un ex d'un ami", "être le plus timide au lit",
+    "avoir déjà dragué quelqu'un ici", "aimer qu'on le domine", "avoir des menottes chez lui", "avoir fait ça plus de 5 fois en une nuit",
+    "tomber amoureux après un plan d'un soir", "avoir déjà simulé"
+  ],
+  jamais: [
+    "simulé", "couché avec quelqu'un dont je ne me souviens plus du prénom", "fait ça au travail", "fait ça à la plage", "fait ça dans un ascenseur",
+    "été attaché", "attaché quelqu'un", "eu un rapport par visio", "fait un strip-tease", "pris une photo osée de moi", "regardé un film X avec quelqu'un",
+    "fait ça chez mes parents", "eu un coup d'un soir en vacances", "dragué quelqu'un de plus de 15 ans mon aîné", "embrassé quelqu'un de cette table",
+    "fait ça dans les toilettes d'un bar", "eu un crush sur le partenaire d'un ami", "eu une relation libre", "utilisé un jouet",
+    "envoyé un message coquin à la mauvaise personne", "fait ça dans un lieu public", "dormi nu chez quelqu'un d'autre",
+    "eu un date coquin organisé en moins d'une heure", "joué à un jeu de rôle coquin", "eu une aventure avec un voisin", "fait une soirée strip poker",
+    "réveillé quelqu'un pour ça", "eu un rapport dans une tente", "fait l'amour plus de trois fois dans la même journée"
+  ],
+  pref: [
+    ["un plan à trois", "une nuit seul avec ton crush"], ["les yeux bandés", "les mains attachées"], ["faire un strip-tease", "en regarder un"],
+    ["un coup d'un soir parfait", "un mois de relation moyenne"], ["un sex friend", "un partenaire jaloux"], ["dans une voiture", "dans une cabine d'essayage"],
+    ["qu'on te chuchote des choses", "qu'on te les écrive"], ["le premier soir", "après trois dates"], ["dominer toute la nuit", "être dominé toute la nuit"],
+    ["faire ça sous la douche", "faire ça dans un jacuzzi"], ["avec la lumière", "dans le noir complet"], ["un partenaire expérimenté", "un partenaire à former"],
+    ["être surpris par tes parents", "surprendre tes parents"], ["un massage sensuel", "un strip-tease privé"], ["un plan à l'improviste", "un plan bien préparé"]
+  ],
+  cards: [
+    { t: "verite", x: "{p1}, ton meilleur coup d'un soir, en trois mots ? Refuse : {g3}." },
+    { t: "verite", x: "{p1}, as-tu déjà simulé ? Avec qui (sans nom) ? Refuse : {g3}." },
+    { t: "verite", x: "{p1}, quel est ton plus gros turn-on ? Refuse : {g2}." },
+    { t: "verite", x: "{p1}, quel est ton plus gros turn-off ? Refuse : {g2}." },
+    { t: "verite", x: "{p1}, combien de temps sans rien, ton record ? Refuse : {g2}." },
+    { t: "verite", x: "{p1}, tu préfères donner ou recevoir ? Refuse : {g3}." },
+    { t: "verite", x: "{p1}, la personne la plus inattendue avec qui tu as couché ? Refuse : {g4}." },
+    { t: "verite", x: "{p1}, ton fantasme le plus fou, même irréalisable ? Refuse : {g4}." },
+    { t: "verite", x: "{p1}, quelqu'un ici t'a déjà fait fantasmer ? Qui ? Refuse : {g4}." },
+    { t: "verite", x: "{p1}, le lieu le plus risqué où tu as été surpris ou presque ? Refuse : {g3}." },
+    { t: "verite", x: "{p1}, ta technique de séduction qui marche à tous les coups ?" },
+    { t: "verite", x: "{p1}, quelle est la chose la plus coquine dans ton téléphone ? Décris sans montrer. Refuse : {g3}." },
+    { t: "verite", x: "{p1}, as-tu déjà eu une aventure avec quelqu'un qui était en couple ? Refuse : {g3}." },
+    { t: "verite", x: "{p1}, note ton dernier partenaire sur 10, sans nom. Refuse : {g2}." },
+    { t: "action", x: "{p1}, montre à {p2} comment tu embrasses, sur ta main. La table note. Moins de 6 : {g2}." },
+    { t: "action", x: "{p1}, fais un suçon à {p2} sur le bras, si {p2} est d'accord. Sinon {g2} chacun." },
+    { t: "action", x: "{p1}, lis à voix haute un message coquin écrit par {p2}, avec la voix la plus sensuelle possible. Refus : {g3}." },
+    { t: "action", x: "{p1}, mords doucement l'oreille de {p2}, s'il ou elle est d'accord. Sinon {g2} chacun." },
+    { t: "action", x: "{p1}, fais un strip-tease de 20 secondes (en gardant tout ou presque). Refus : {g3}." },
+    { t: "action", x: "{p1}, embrasse le cou de la personne de ton choix, si elle est d'accord. Sinon {g3}." },
+    { t: "action", x: "{p1}, imite ta tête pendant un orgasme. Refus : {g3}." },
+    { t: "action", x: "{p1}, choisis deux joueurs qui s'embrassent sur la joue lentement, s'ils sont d'accord. Sinon ils boivent {g2} chacun." },
+    { t: "action", x: "{p1}, envoie « je pense à toi ce soir 😏 » à ton dernier crush. Refus : {g4}." },
+    { t: "action", x: "{p1}, échange un vêtement avec {p2} ici même, si vous êtes d'accord. Sinon {g2} chacun." },
+    { t: "action", x: "{p1}, fais un body shot sur l'épaule de {p2} (sel, gorgée, citron), si {p2} est d'accord. Sinon {g2}." },
+    { t: "defi", x: "{p1}, retire ton haut ou ton bas de ton choix jusqu'à ton prochain tour. Refus : {g4}." },
+    { t: "defi", x: "{p1}, fais un câlin de 20 secondes à {p2}, très serré, si {p2} veut bien. Sinon {g2} chacun." },
+    { t: "defi", x: "{p1}, mime ta position préférée avec un coussin. Refus : {g3}." },
+    { t: "defi", x: "{p1}, passe tes doigts dans les cheveux de {p2} en le ou la regardant dans les yeux, si d'accord. Tu ris : {g2}." },
+    { t: "tous", x: "Ceux qui ont déjà fait ça dans une voiture boivent {g2}." },
+    { t: "tous", x: "Ceux qui ont couché avec quelqu'un cette semaine boivent {g2}. Les autres trinquent à leur santé." },
+    { t: "tous", x: "Ceux qui ont déjà été attirés par quelqu'un du même sexe boivent {g2}." },
+    { t: "tous", x: "Ceux qui dorment nus boivent {g1}." },
+    { t: "tous", x: "Chacun dit son body count dans sa tête. Ceux qui sont au-dessus de 5 boivent {g2}. Honnêteté." },
+    { t: "regle", x: "Chaque fois qu'un joueur refuse un gage, il retire un accessoire (bijou, chaussette, montre…).", r: "Fin du déshabillage par accessoire." },
+    { t: "regle", x: "{p1} donne un nom de code coquin à chaque joueur. On s'appelle comme ça jusqu'à la fin de la règle. Faute : {g1}.", r: "Fini les noms de code coquins." },
+    { t: "duel", x: "{p1} contre {p2} : qui a le regard le plus séducteur ? La table vote, le perdant boit {g2}." },
+    { t: "duel", x: "{p1} contre {p2} : la meilleure phrase de drague, la table vote. Le perdant boit {g2}." }
+  ]
+});

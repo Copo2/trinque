@@ -1,0 +1,66 @@
+// Hard — ajouts v2. Gages qui piquent, toujours avec une sortie « bois » et sans nuire durablement à un tiers.
+addCards('hard', {
+  vote: [
+    "avoir déjà trahi un ami pour un crush", "avoir fait un truc illégal cette année", "mentir le mieux de la table", "avoir déjà volé dans un magasin",
+    "trahir un secret pour 1 000 €", "avoir le pire historique de messages", "avoir déjà trompé et s'en être sorti", "se faire bloquer par le plus de gens",
+    "avoir couché avec le plus de gens ici", "être le pire ex", "finir en prison pour un truc stupide", "dire du mal de tout le monde dès qu'on part",
+    "avoir une dette qu'il ne rembourse pas", "être capable de tout pour réussir", "avoir déjà fait pleurer quelqu'un ici", "draguer le partenaire d'un ami",
+    "partir sans payer au restaurant", "faire un scandale en public", "avoir déjà menti pour obtenir un job", "avoir des nudes de quelqu'un ici"
+  ],
+  jamais: [
+    "trompé quelqu'un avec un ou une ami de mon partenaire", "couché avec quelqu'un juste pour rendre jaloux", "volé de l'argent à un ami",
+    "menti à la police", "fait un truc dont j'ai honte encore aujourd'hui", "couché avec quelqu'un de cette pièce", "trahi un secret important",
+    "fait semblant d'être malade pour un week-end entier", "fait un faux profil pour espionner quelqu'un", "lu les messages de mon partenaire en cachette",
+    "été viré pour faute", "eu des dettes que j'ai cachées", "embrassé quelqu'un alors que j'étais en couple", "fait une soirée qui a fini avec la police",
+    "eu une relation avec un prof ou un supérieur", "dit « je t'aime » à deux personnes la même semaine", "couché avec deux personnes la même semaine",
+    "pris quelque chose dans le sac de quelqu'un", "fait un pari d'argent que je n'ai jamais payé", "eu un rapport non protégé avec un inconnu",
+    "fait un plan avec quelqu'un dont je ne connaissais que le prénom", "envoyé une photo intime", "trompé et avoué", "rompu par message"
+  ],
+  pref: [
+    ["que ton boss voie ta galerie", "que tes parents voient tes DM"], ["être trompé et le savoir", "être trompé sans jamais le savoir"],
+    ["tout avouer à ton ex", "tout avouer à ton partenaire actuel"], ["perdre tous tes amis", "perdre tout ton argent"],
+    ["que la table lise ta conversation avec ton crush", "que ton crush lise ta conversation avec la table"],
+    ["recevoir une gifle de chaque joueur", "boire un verre de chaque boisson de la table mélangée"],
+    ["publier ta pire photo", "envoyer un vocal à ton ex"], ["vivre une semaine sans téléphone", "un mois sans sortir"]
+  ],
+  cards: [
+    { t: "action", x: "{p1}, laisse {p2} écrire ta bio Instagram pour les 24 prochaines heures. Refus : {g4}." },
+    { t: "action", x: "{p1}, appelle ton ex et dis-lui une chose qui t'a manqué. Refus : {g5}." },
+    { t: "action", x: "{p1}, lis à voix haute les 3 derniers messages de ta conversation la plus récente. Refus : {g4}." },
+    { t: "action", x: "{p1}, montre ta dernière photo en maillot ou moins dans ta galerie. Refus : {g4}." },
+    { t: "action", x: "{p1}, appelle quelqu'un choisi par {p2} dans tes contacts et dis-lui que tu l'aimes. Refus : {g5}." },
+    { t: "action", x: "{p1}, {p2} choisit un de tes contacts : tu lui envoies « on peut parler ? ». Explication demain. Refus : {g4}." },
+    { t: "action", x: "{p1}, montre ton historique YouTube ou TikTok à la table. Refus : {g4}." },
+    { t: "action", x: "{p1}, donne ton code de téléphone à {p2} jusqu'à la fin de la partie (il ou elle n'y touche que si tu refuses un gage). Refus : {g4}." },
+    { t: "action", x: "{p1}, dis qui ici tu embrasserais, qui tu épouserais, qui tu éviterais. Refus : {g4}." },
+    { t: "action", x: "{p1}, montre la conversation où tu parles le plus de quelqu'un ici. Refus : {g5}." },
+    { t: "action", x: "{p1}, imite chaque joueur en une phrase, sans pitié. Refus : {g3}." },
+    { t: "action", x: "{p1}, choisis quelqu'un ici et dis-lui le pire truc que tu as pensé de lui ou d'elle. Refus : {g4}." },
+    { t: "action", x: "{p1}, fais lire à {p2} ta dernière note dans ton appli Notes. Refus : {g4}." },
+    { t: "action", x: "{p1}, retire tes chaussettes : {p2} les garde en otage jusqu'à la fin. Refus : {g3}." },
+    { t: "defi", x: "{p1}, bois un mélange choisi par la table (une gorgée, rien de dangereux). Refus : {g4}." },
+    { t: "defi", x: "{p1}, mets un glaçon dans ton sous-vêtement jusqu'à ce qu'il fonde, ou bois {g4}." },
+    { t: "defi", x: "{p1}, croque un citron entier (un quartier minimum). Refus : {g3}." },
+    { t: "defi", x: "{p1}, laisse {p2} te maquiller les yeux fermés. Tu gardes jusqu'à la fin. Refus : {g4}." },
+    { t: "defi", x: "{p1}, garde une pince à linge sur l'oreille pendant 3 cartes. Refus : {g3}." },
+    { t: "defi", x: "{p1}, chante ta chanson de rupture préférée en entier, debout sur une chaise. Refus : {g4}." },
+    { t: "verite", x: "{p1}, qui ici a le pire caractère selon toi ? Refuse : {g4}." },
+    { t: "verite", x: "{p1}, la pire trahison que tu as commise ? Refuse : {g5}." },
+    { t: "verite", x: "{p1}, as-tu déjà couché avec quelqu'un uniquement par ennui ? Refuse : {g4}." },
+    { t: "verite", x: "{p1}, ton plus gros mensonge actuel ? Refuse : {g5}." },
+    { t: "verite", x: "{p1}, qui ici aurait le moins de chances avec toi ? Refuse : {g4}." },
+    { t: "verite", x: "{p1}, quelle est la pire chose que tu as dite sur quelqu'un ici dans son dos ? Refuse : {g5}." },
+    { t: "verite", x: "{p1}, tu as déjà été infidèle en pensée avec quelqu'un ici ? Qui ? Refuse : {g5}." },
+    { t: "verite", x: "{p1}, combien gagnes-tu par mois, chiffre exact ? Refuse : {g3}." },
+    { t: "verite", x: "{p1}, quel ami ici tu laisserais tomber en premier ? Refuse : {g4}." },
+    { t: "verite", x: "{p1}, ton body count exact ? Refuse : {g4}." },
+    { t: "tous", x: "Chacun montre son dernier message envoyé. Le plus gênant selon la table distribue… non, boit {g4}." },
+    { t: "tous", x: "Vote à l'aveugle : la personne la plus susceptible de tromper. Le plus désigné boit {g4}." },
+    { t: "tous", x: "Ceux qui ont déjà menti dans une vérité ce soir boivent {g3}." },
+    { t: "tous", x: "Tout le monde tend son téléphone à son voisin de droite pendant 30 secondes. Celui qui refuse boit {g4}." },
+    { t: "regle", x: "Refus interdit : jusqu'à la fin de la règle, celui qui refuse un gage finit son verre au lieu de boire les gorgées.", r: "Vous avez de nouveau le droit de refuser au tarif normal." },
+    { t: "regle", x: "{p1} est le juge : il ou elle peut accuser quelqu'un de mentir. L'accusé boit {g2}, sauf si la table le défend à la majorité.", r: "{p1} n'est plus juge." },
+    { t: "duel", x: "{p1} contre {p2} : celui qui a le plus d'ex boit {g3}. Égalité : les deux." },
+    { t: "duel", x: "{p1} contre {p2} : chacun dit un secret sur l'autre. La table vote pour le plus croustillant. Le perdant boit {g4}." }
+  ]
+});
